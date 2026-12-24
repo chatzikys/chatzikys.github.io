@@ -8,8 +8,6 @@ image: "/projects/residential-panel-replacement.jpg"
 imageAlt: "New two-row home distribution board with eight circuit breakers on the upper row"
 ---
 
-I replaced an old single-row home panel with a new flush-mounted, two-row distribution board, and did the whole job myself.
-
 ## The New Board
 
 - **Upper row:** eight circuit breakers, up from four in the old panel
