@@ -1,30 +1,82 @@
 ---
 title: "High Voltage Laboratory Work"
-description: "Generated and measured impulse currents and voltages, and tested insulators and air gaps, as part of a team of five."
-tags: ["High Voltage", "Testing", "Measurement", "Insulators", "University Project"]
+description: "Generated and measured high voltages and impulse currents, and tested insulators, oil and air gaps, as part of a team of five."
+tags: ["High Voltage", "Testing", "Measurement", "Insulation", "University Project"]
 date: "Nov 2025 – Jun 2026"
 status: "Complete"
-image: "/projects/insulator-string-voltage.png"
-imageAlt: "Bar chart of the voltage share of four insulators in a string, rising from 19.0% at the earthed end to 31.6% at the high-voltage end"
-imageFit: "contain"
+image: "/projects/high-voltage-discharge.jpg"
+imageAlt: "Bright electrical discharge in the high voltage laboratory, with the large impulse generator lit up behind it"
 ---
 
-These are laboratory exercises from the courses High Voltage I and II at Aristotle University of Thessaloniki. We worked as a team of five, and I did most of the work on the reports.
+These are the laboratory exercises of the courses High Voltage I and II at Aristotle University of Thessaloniki. We worked as a team of five, and I did most of the work on the reports.
 
-## Voltage Along an Insulator String
+## High Voltage I
 
-We tested a string of four disc insulators with AC voltage. The whole string flashed over at 234 kV, corrected to standard atmospheric conditions.
+### Test Transformers
 
-The voltage isn't shared evenly. The insulator next to the high-voltage conductor carries 31.6% of it, compared with 19.0% at the earthed end. A circuit simulation with stray capacitances gave a similar result.
+How transformers connected in cascade reach high test voltages, and how a capacitive load raises the voltage at their output.
 
-## Impulse Currents
+![3D model of test transformers connected in cascade](/projects/high-voltage-test-transformers.jpg)
 
-We used a portable impulse current generator, charged to 3 kV, with three sets of resistors and inductors. One set gave a standard 8/20 µs impulse with a peak of 1.3 kA. With a surge protective device connected, the peak was 962 A and the voltage across the device was 812 V.
+### Measuring AC High Voltage
 
-## Impulse Voltages
+We generated AC high voltage and compared different ways of measuring it, including voltage dividers and a sphere gap.
 
-We built a single-stage impulse generator and compared two circuit types. At a charging voltage of 25.1 kV, the highest peak was 21.4 kV. We then used the up-and-down method to find the voltage at which a sphere gap breaks down half of the time.
+![Laboratory setup for generating and measuring AC high voltage](/projects/high-voltage-ac-measurement.jpg)
+![Sphere gap used to measure high voltage](/projects/high-voltage-sphere-gap.jpg)
 
-## Breakdown in Air Under Pressure
+### Generating DC High Voltage
 
-We measured the DC breakdown voltage of 2.5 mm and 3 mm air gaps at pressures from 0.25 to 4.5 bar, and compared the results with Paschen's law. Breakdown voltage rose with pressure times distance, as expected, but most measurements were well above the values from the empirical formula.
+We built and compared rectifier circuits, from a simple half-wave rectifier to a two-stage Cockcroft-Walton multiplier.
+
+![Two-stage Cockcroft-Walton circuit in the laboratory](/projects/high-voltage-cockcroft-walton.jpg)
+
+### Impulse Voltages
+
+We built a single-stage impulse generator, compared two versions of its circuit, and used the up-and-down method to find the breakdown voltage of a sphere gap.
+
+![Single-stage impulse voltage generator in the laboratory](/projects/high-voltage-impulse-generator.jpg)
+![Oscilloscope showing an impulse voltage cut short by a breakdown](/projects/high-voltage-chopped-impulse.jpg)
+
+### Impulse Currents
+
+We produced impulse currents with different circuit settings, compared them with theory, and tested a surge protective device.
+
+![Portable impulse current generator](/projects/high-voltage-impulse-current.jpg)
+
+## High Voltage II
+
+### Voltage Dividers Under Impulse Voltage
+
+We used a two-stage Marx generator to compare how different types of voltage divider follow a fast impulse.
+
+![Voltage dividers set up side by side for comparison](/projects/high-voltage-dividers.jpg)
+
+### Corona and Insulating Oil
+
+We studied corona discharge under AC and impulse voltage with a corona cage, and tested the breakdown strength of insulating oil following IEC 60156.
+
+![Corona cage with the conductor in its centre](/projects/high-voltage-corona-cage.jpg)
+![Fresh insulating oil next to oil darkened by testing](/projects/high-voltage-insulating-oil.jpg)
+
+### Insulator Strings
+
+We tested a string of disc insulators until it flashed over, and measured how unevenly the voltage is shared along it. A circuit simulation gave a similar result.
+
+![Setup for testing the insulator string](/projects/high-voltage-insulator-setup.jpg)
+
+![Four photos of breakdown and flashover on the insulator string](/projects/high-voltage-insulator-flashover.jpg)
+
+### Breakdown in Air Under Pressure
+
+We measured the DC breakdown voltage of small air gaps at different pressures and compared the results with Paschen's law.
+
+![Setup for the air breakdown tests, with the pressure vessel on the right](/projects/high-voltage-pressure-chamber.jpg)
+
+## Skills
+
+- Working with circuits that generate AC, DC and impulse high voltage
+- Choosing a suitable method to measure high voltages and fast impulses
+- Testing insulation, and processing the results statistically
+- Checking measurements against theory and simulation
+- Writing technical reports as part of a team

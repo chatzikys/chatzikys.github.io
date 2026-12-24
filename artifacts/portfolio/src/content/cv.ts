@@ -80,7 +80,7 @@ export const cv = {
       title: 'AC/DC/AC Converter Study',
       date: 'Feb 2026',
       points: [
-        'Individual assignment: simulated an 87 kW DC link and designed a harmonic filter for it.',
+        'Individual assignment: simulated a DC link and designed a harmonic filter for it.',
       ],
     },
   ] as CvEntry[],

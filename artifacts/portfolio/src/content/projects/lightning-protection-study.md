@@ -11,33 +11,27 @@ imageFit: "contain"
 
 This was my individual semester project for the course Lightning Protection and Earthing Systems at Aristotle University of Thessaloniki. The building is a shopping centre planned for an exposed hilltop in Corfu, with solar panels on the roof and on the ground, and charging stations for electric vehicles.
 
-## Result
+[Read the full study (PDF, in Greek)](/projects/lightning-protection-study.pdf)
 
-I calculated the risk with RAPAL, a risk assessment tool developed at the university's High Voltage Laboratory:
+## Risk Assessment
 
-- **Without protection:** 3.2 × 10⁻², far above the tolerable limit of 10⁻⁵
-- **With the proposed protection:** 7.4 × 10⁻⁶, below the limit
+I assessed the risk with RAPAL, a tool developed at the university's High Voltage Laboratory. Without protection, the risk was well above the tolerable limit. The protection I designed brings it below the limit.
 
 ## External Protection
 
-The external system is designed to protection level III. I placed the rods with the rolling sphere method, using a 45 m radius, and checked the lighting masts with the protection angle method.
-
-- **Main roof:** ten 2 m rods, 12 m apart along the building
-- **Lower roofs:** four 0.3 m rods and a mesh of conductors
-- **Ground-mounted solar panels:** seven 3 m rods
-- **Earthing:** foundation earthing for the building, connected to the earthing of the solar panels and the outdoor areas
+I placed the air-termination rods with the rolling sphere method, and checked the lighting masts with the protection angle method. The lower roofs also have a mesh of conductors. The building uses foundation earthing, connected to the earthing of the solar panels and the outdoor areas.
 
 ![Side view of the building with the rolling sphere touching the rods, and the protected area hatched in green](/projects/lightning-protection-rolling-sphere.png)
 
-![Plan of the air-termination system, with 2 m rods in red, 0.3 m rods in orange, 3 m rods in green and lighting masts in blue](/projects/lightning-protection-layout.png)
+![Plan of the air-termination system, with the rods on the main roof in red, on the lower roofs in orange and by the ground-mounted solar panels in green, and the lighting masts in blue](/projects/lightning-protection-layout.png)
 
 ## Surge Protection
 
-The surge protection is designed to the stricter level II. I selected coordinated surge protective devices for:
+I selected coordinated surge protective devices for:
 
 - the medium-voltage supply and the low-voltage boards
 - the server room, for both power and data lines
 - the solar panels, on the DC and AC sides
 - the vehicle chargers and outdoor lighting
 
-The study also includes separation distances, equipotential bonding, a technical description and a list of materials.
+The study also covers separation distances, equipotential bonding, a technical description and a list of materials.

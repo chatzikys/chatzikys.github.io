@@ -1,30 +1,37 @@
 ---
 title: "AC/DC/AC Converter Study"
-description: "Analysed and simulated an 87 kW DC link between two 400 V networks, and designed a filter that cuts its harmonics."
+description: "Analysed and simulated a DC link between two electrical networks, and designed a filter that reduces its harmonics."
 tags: ["Power Electronics", "Simulation", "Harmonics", "Filter Design", "University Project"]
 date: "Feb 2026"
 status: "Complete"
-image: "/projects/converter-harmonics.png"
-imageAlt: "Bar chart of grid current harmonics with and without the filter. The 5th harmonic falls from 24.2 A to 9.8 A"
+image: "/projects/converter-voltage.png"
+imageAlt: "Voltage waveforms at the source, the connection point and the converter, showing the distortion the converter causes"
 imageFit: "contain"
 ---
 
-This was my individual assignment for the Power Electronics course at Aristotle University of Thessaloniki. It studies a DC link that carries 87 kW between two 400 V networks. Two six-pulse thyristor converters are used, one working as a rectifier and the other as an inverter.
+This was my individual assignment for the Power Electronics course at Aristotle University of Thessaloniki. It studies a DC link that carries power between two AC networks. Two six-pulse thyristor converters are used, one working as a rectifier and the other as an inverter.
 
-## What I Did
+![Simplified circuit of the two converters and the DC link between the networks](/projects/converter-circuit.png)
 
-- Calculated the firing, commutation and extinction angles, and checked them against the simulation
-- Selected the thyristors and estimated the converter losses
-- Analysed the current harmonics up to the 19th order, using a Fourier transform in Python
-- Designed a passive filter for the 5th harmonic and simulated its effect
+## Analysis and Simulation
 
-## Effect of the Filter
+I calculated how the converters operate, selected the thyristors and estimated the losses. I then simulated the circuit and compared the waveforms with the theory.
 
-At the rectifier's connection to the network:
+![Current of one phase, with the calculated and simulated waveforms drawn together](/projects/converter-line-current.png)
 
-- **5th harmonic current:** 24.2 A down to 9.8 A
-- **Total harmonic distortion of the current:** 22.5% down to 15.4%
-- **Reactive power:** 30.0 kVAr down to 2.9 kVAr
-- **Power factor:** 0.92 up to 0.99
+## Harmonics and Filter
 
-The filter is tuned slightly below the 5th harmonic, so it absorbs part of it without risking resonance. The 13th, 17th and 19th harmonics rise slightly, as the chart shows. Tuning closer to the 5th harmonic could absorb more of it.
+Converters like these draw a current that isn't a clean sine wave, which distorts the voltage of the network. I analysed the harmonics with a Fourier transform in Python, then designed a passive filter for the 5th harmonic, the strongest one.
+
+In the simulation, the filter clearly reduced the 5th harmonic and the total distortion, and brought the power factor close to one. Some of the higher harmonics rose slightly.
+
+![Harmonic analysis of the network current without the filter](/projects/converter-harmonics-before.png)
+
+![Harmonic analysis of the network current with the filter, where the 5th harmonic is much lower](/projects/converter-harmonics-after.png)
+
+## Skills
+
+- Analysing thyristor converters by calculation and simulation
+- Selecting power semiconductors
+- Harmonic analysis in Python
+- Passive filter design

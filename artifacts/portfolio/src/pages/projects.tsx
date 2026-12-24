@@ -4,6 +4,17 @@ import ReactMarkdown, { type Components } from 'react-markdown';
 import { ArrowLeft } from 'lucide-react';
 
 const markdownComponents: Components = {
+  // Photos written on consecutive lines sit side by side.
+  p: ({ node, children }) => {
+    const images = node?.children.filter((child) => child.type === 'element' && child.tagName === 'img') ?? [];
+    return images.length > 1 ? (
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6 [&_img]:m-0 [&_img]:w-full [&_img]:h-72 [&_img]:object-cover">
+        {children}
+      </div>
+    ) : (
+      <p>{children}</p>
+    );
+  },
   // Schematics are too detailed to read inline, so each image opens at full size.
   img: ({ src, alt }) => (
     <a href={src} target="_blank" rel="noreferrer">
