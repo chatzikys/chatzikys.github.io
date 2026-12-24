@@ -56,14 +56,14 @@ export const cv = {
       title: 'Pump control panels',
       date: 'Aug 2025 – Sep 2025',
       points: [
-        'Designed, wired and tested two identical star–delta panels, each running two 4.8 kW pumps in alternating operation.',
+        'Designed, wired and tested two star–delta panels, each alternating two 4.8 kW pumps.',
       ],
     },
     {
       title: 'Residential distribution board',
       date: 'Aug 2023',
       points: [
-        'Rebuilt a two-rail board to ELOT HD 384 with 30 mA RCD protection; tested earth continuity, insulation and RCD tripping.',
+        'Rebuilt a two-rail board to ELOT HD 384 with 30 mA RCD protection, then tested it.',
       ],
     },
   ] as CvEntry[],
@@ -79,17 +79,23 @@ export const cv = {
     },
     {
       title: 'Technician in Electrical Systems, Installations & Networks',
-      place: '1st Vocational High School of Neapoli',
+      place: '1st Vocational High School of Neapoli, grade 19.5 / 20',
       date: '2019 – 2022',
-      points: ['Grade: 19.5 / 20.'],
+      points: [],
     },
   ] as CvEntry[],
 
   volunteering: [
     {
-      title: 'Member, Activities team',
-      place: 'IEEE Power & Energy Society Student Branch Chapter, AUTH',
-      date: '2026',
+      title: 'Vice Chair',
+      place: 'IEEE Power & Energy Society Student Branch Chapter, AUTH (member since Nov 2025)',
+      date: 'Mar 2026 – Present',
+      points: [],
+    },
+    {
+      title: 'Moderator and Administrator',
+      place: 'THMMY.gr, forum of electrical engineering students',
+      date: 'Sep 2022 – Present',
       points: [],
     },
   ] as CvEntry[],
