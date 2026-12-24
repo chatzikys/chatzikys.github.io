@@ -1,30 +1,27 @@
-import { Printer } from "lucide-react";
+import { Download } from "lucide-react";
+import { SITE } from "@/lib/site";
 
 export default function Resume() {
-  const printPage = () => {
-    window.print();
-  };
-
   return (
     <div className="max-w-4xl mx-auto animate-in fade-in slide-in-from-bottom-4 duration-500">
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-12 print:hidden border-b border-border pb-6 gap-4">
         <div>
           <h1 className="text-4xl font-bold tracking-tight">RESUME</h1>
         </div>
-        <button
-          onClick={printPage}
+        <a
+          href={SITE.cv}
+          download
           className="flex items-center gap-2 bg-primary text-primary-foreground font-mono text-sm px-4 py-2 hover:bg-primary/90 transition-colors uppercase font-bold"
         >
-          <Printer className="w-4 h-4" /> Download PDF
-        </button>
+          <Download className="w-4 h-4" /> Download PDF
+        </a>
       </div>
 
-      <div className="bg-card text-foreground p-8 sm:p-12 border border-border print:border-none print:px-10 print:py-0 print:bg-transparent print:text-black">
+      <div className="bg-card text-foreground p-8 sm:p-12 border border-border print:border-none print:p-0 print:bg-transparent print:text-black">
         {/* Print Layout */}
         <div className="font-sans">
           <header className="border-b-2 border-primary print:border-gray-800 pb-6 mb-8 flex flex-col sm:flex-row justify-between items-start sm:items-end gap-6">
             <div className="flex items-center gap-6">
-              {/* Profile photo placeholder */}
               <div className="w-28 h-28 border border-border print:border-gray-400 flex items-center justify-center flex-shrink-0 bg-card print:bg-gray-100 relative overflow-hidden">
                 <div className="absolute top-0 left-0 w-2 h-2 border-t-2 border-l-2 border-primary print:border-gray-400 m-1.5"></div>
                 <div className="absolute top-0 right-0 w-2 h-2 border-t-2 border-r-2 border-primary print:border-gray-400 m-1.5"></div>
@@ -33,24 +30,33 @@ export default function Resume() {
                 <span className="font-mono text-3xl font-light text-muted-foreground print:text-gray-500">
                   <img
                     src="/profile.jpg"
-                    alt="SC"
+                    alt="Stefanos Chatzikyriakou"
                     className="w-full h-full object-cover print:grayscale"
                   />
                 </span>
               </div>
               <div>
-                <h1 className="text-lg sm:text-3xl print:text-4xl font-bold uppercase tracking-tight mb-2 break-words">
+                <h1 className="text-lg sm:text-3xl print:text-2xl print:whitespace-nowrap font-bold uppercase tracking-tight mb-2 break-words">
                   STEFANOS CHATZIKYRIAKOU
                 </h1>
-                <h2 className="text-sm sm:text-lg font-mono text-muted-foreground print:text-gray-600">
+                <h2 className="text-sm sm:text-lg print:text-sm font-mono text-muted-foreground print:text-gray-600">
                   Electrical &amp; Computer Engineering Student
                 </h2>
               </div>
             </div>
-            <div className="sm:text-right font-mono text-sm space-y-1 text-muted-foreground print:text-gray-600">
+            <div className="sm:text-right font-mono text-sm print:text-xs print:shrink-0 space-y-1 text-muted-foreground print:text-gray-600">
               <p>Thessaloniki, Greece</p>
-              <p>linkedin.com/in/stefanos-chatzikyriakou</p>
-              <p>chatzikys.github.io</p>
+              {SITE.email && (
+                <p>
+                  <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+                </p>
+              )}
+              <p>
+                <a href={SITE.linkedin}>linkedin.com/in/stefanos-chatzikyriakou</a>
+              </p>
+              <p>
+                <a href={SITE.url}>chatzikys.github.io</a>
+              </p>
             </div>
           </header>
 
@@ -222,22 +228,6 @@ export default function Resume() {
                 Wiring
               </div>
             </div>
-          </section>
-
-          <section className="break-inside-avoid print:pt-6">
-            <h3 className="text-base font-bold tracking-widest uppercase mb-4 border-b border-border print:border-gray-300 pb-2 print:text-black">
-              Certifications
-            </h3>
-            <ul className="list-disc list-outside text-sm space-y-2 ml-8 text-muted-foreground print:text-gray-800">
-              <li>
-                MEng Electrical &amp; Computer Engineering — Aristotle
-                University of Thessaloniki (In Progress, 2027)
-              </li>
-              <li>
-                Technician in Electrical Systems, Installations &amp; Networks —
-                1st Vocational High School of Neapoli (Grade: 19.5/20)
-              </li>
-            </ul>
           </section>
         </div>
       </div>

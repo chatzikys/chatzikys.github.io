@@ -1,18 +1,21 @@
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { Toaster } from '@/components/ui/toaster';
-import { TooltipProvider } from '@/components/ui/tooltip';
-import NotFound from '@/pages/not-found';
-import { Route, Switch, Router as WouterRouter } from 'wouter';
+import { useEffect } from 'react';
+import { Route, Switch, Router as WouterRouter, useLocation } from 'wouter';
 import { Layout } from '@/components/layout';
+import { getPageMeta } from '@/lib/site';
 
 import Home from '@/pages/home';
 import About from '@/pages/about';
 import Projects from '@/pages/projects';
 import Resume from '@/pages/resume';
-
-const queryClient = new QueryClient();
+import NotFound from '@/pages/not-found';
 
 function Router() {
+  const [location] = useLocation();
+
+  useEffect(() => {
+    document.title = getPageMeta(location).title;
+  }, [location]);
+
   return (
     <Switch>
       <Route path="/" component={Home} />
@@ -25,19 +28,13 @@ function Router() {
   );
 }
 
-function App() {
+/** `ssrPath` is only set while the static pages are generated at build time. */
+export default function App({ ssrPath }: { ssrPath?: string }) {
   return (
-    <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')}>
-          <Layout>
-            <Router />
-          </Layout>
-        </WouterRouter>
-        <Toaster />
-      </TooltipProvider>
-    </QueryClientProvider>
+    <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')} ssrPath={ssrPath}>
+      <Layout>
+        <Router />
+      </Layout>
+    </WouterRouter>
   );
 }
-
-export default App;

@@ -1,4 +1,5 @@
 import { Link, useLocation } from 'wouter';
+import { SITE } from '@/lib/site';
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const [location] = useLocation();
@@ -11,7 +12,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
   ];
 
   return (
-    <div className="min-h-screen bg-background text-foreground bg-grid-pattern flex flex-col font-sans selection:bg-primary selection:text-primary-foreground">
+    <div className="min-h-screen print:min-h-0 bg-background print:bg-white print:bg-none text-foreground bg-grid-pattern flex flex-col print:block font-sans selection:bg-primary selection:text-primary-foreground">
       <header className="sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur-sm print:hidden">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           {/* Mobile: stacked layout */}
@@ -58,12 +59,16 @@ export function Layout({ children }: { children: React.ReactNode }) {
           </div>
         </div>
       </header>
-      <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+      <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 print:p-0">
         {children}
       </main>
       <footer className="border-t border-border py-6 mt-12 print:hidden">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 flex justify-between items-center text-xs font-mono text-muted-foreground">
-          <span className="w-full text-center">Stefanos Chatzikyriakou &copy; 2026</span>
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs font-mono text-muted-foreground">
+          <span>Stefanos Chatzikyriakou &copy; 2026</span>
+          {SITE.email && (
+            <a href={`mailto:${SITE.email}`} className="hover:text-primary transition-colors">Email</a>
+          )}
+          <a href={SITE.linkedin} target="_blank" rel="noreferrer" className="hover:text-primary transition-colors">LinkedIn</a>
         </div>
       </footer>
     </div>

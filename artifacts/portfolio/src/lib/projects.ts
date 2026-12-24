@@ -5,6 +5,8 @@ export interface Project {
   tags: string[];
   date: string;
   status: string;
+  image: string;
+  imageAlt: string;
   content: string;
 }
 
@@ -41,6 +43,16 @@ function parseFrontmatter(raw: string): { data: Record<string, unknown>; content
   return { data, content };
 }
 
+const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+
+/** Sort key for "Aug 2023", "Aug 2025 – Sep 2025" or "Aug 2025 – Present": the end of the period. */
+function endTime(date: string): number {
+  if (/present/i.test(date)) return Number.MAX_SAFE_INTEGER;
+  const last = [...date.matchAll(/(?:([a-z]{3})[a-z]*\s+)?(\d{4})/gi)].pop();
+  if (!last) return 0;
+  return Number(last[2]) * 12 + Math.max(0, MONTHS.indexOf((last[1] ?? '').toLowerCase()));
+}
+
 const projectFiles = import.meta.glob('../content/projects/*.md', { query: '?raw', import: 'default', eager: true });
 
 export function getProjects(): Project[] {
@@ -58,11 +70,13 @@ export function getProjects(): Project[] {
       tags: Array.isArray(data.tags) ? data.tags.filter((tag): tag is string => typeof tag === 'string') : [],
       date: typeof data.date === 'string' ? data.date : '',
       status: typeof data.status === 'string' ? data.status : 'Unknown',
+      image: typeof data.image === 'string' ? data.image : '',
+      imageAlt: typeof data.imageAlt === 'string' ? data.imageAlt : '',
       content,
     };
   });
 
-  return projects.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+  return projects.sort((a, b) => endTime(b.date) - endTime(a.date));
 }
 
 export function getProjectBySlug(slug: string): Project | undefined {

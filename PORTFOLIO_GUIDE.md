@@ -24,12 +24,16 @@ description: "One sentence shown on the project list card."
 tags: ["Tag1", "Tag2", "Tag3"]
 date: "Month YYYY – Month YYYY"
 status: "Complete"   ← or "In Progress"
+image: "/projects/your-image-name.jpg"   ← optional main photo, shown at the top
+imageAlt: "Short description of the photo"
 ---
 ```
 
 ### Body
 
-Write normal Markdown below the frontmatter. Headings, bullet lists, bold text, and images all work.
+Write normal Markdown below the frontmatter. Headings, bullet lists, bold text, and images all work. The page already shows the title, so start with text rather than a `#` heading.
+
+Projects are listed newest first, by the last month and year in `date`.
 
 ---
 
@@ -54,51 +58,33 @@ Images in the `public/` folder are served as static files and render automatical
 
 | What                        | File                                              |
 |-----------------------------|---------------------------------------------------|
-| Name, tagline, bio, links   | `artifacts/portfolio/src/pages/home.tsx`          |
+| Email, LinkedIn, page titles and descriptions | `artifacts/portfolio/src/lib/site.ts` |
+| Name, tagline, bio          | `artifacts/portfolio/src/pages/home.tsx`          |
 | About page, current work    | `artifacts/portfolio/src/pages/about.tsx`         |
 | Resume / CV content         | `artifacts/portfolio/src/pages/resume.tsx`        |
 | Nav logo, footer            | `artifacts/portfolio/src/components/layout.tsx`   |
 
 ---
 
-## Downloading the CV as PDF
+## The CV PDF
 
-1. Navigate to the **Resume** page in the site.
-2. Click **Download PDF**.
-3. In the browser print dialog, set:
-   - **Destination:** Save as PDF
-   - **Paper size:** A4
-   - **Margins:** Default (the site sets its own via CSS)
-   - **Background graphics:** Off (recommended — the dark theme is stripped automatically)
+The **Download PDF** button serves `artifacts/portfolio/public/Stefanos-Chatzikyriakou-CV.pdf`. Each deploy to GitHub Pages prints the Resume page again and publishes that version, so you only need to edit `resume.tsx`.
+
+To refresh the saved copy yourself, on a computer with Google Chrome:
+
+```
+pnpm build
+pnpm --filter @workspace/portfolio run cv
+```
 
 ---
 
-## Adding a Real Profile Photo
+## Changing Your Photo
 
-### On the About page
-
-In `artifacts/portfolio/src/pages/about.tsx`, find the block with the `SC` initials and replace it with:
-
-```tsx
-<img
-  src="/profile.jpg"
-  alt="Stefanos Chatzikyriakou"
-  className="w-full md:w-[250px] aspect-square object-cover border border-border"
-/>
-```
-
-Place your photo at `artifacts/portfolio/public/profile.jpg`.
-
-### On the CV (Resume page)
-
-In `artifacts/portfolio/src/pages/resume.tsx`, find the `SC` placeholder in the header and replace the inner `<span>` with:
-
-```tsx
-<img src="/profile.jpg" alt="SC" className="w-full h-full object-cover print:grayscale" />
-```
+Replace `artifacts/portfolio/public/profile.jpg` with a square image of the same name. It is used on the Home, About and Resume pages. The image shown when someone shares a link is separate: `artifacts/portfolio/public/social-preview.jpg` (1200 × 630).
 
 ---
 
 ## Deploying
 
-When you're ready to publish, click **Publish** in the Replit toolbar. The site will be live at your configured domain (e.g. `chatzikys.github.io` if you set up GitHub Pages, or a Replit deployment URL).
+Every push to `main` builds the site and publishes it to https://chatzikys.github.io through GitHub Actions.

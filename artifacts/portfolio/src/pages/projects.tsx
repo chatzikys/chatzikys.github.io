@@ -1,7 +1,16 @@
 import { Link, useRoute } from 'wouter';
 import { getProjects, getProjectBySlug } from '@/lib/projects';
-import ReactMarkdown from 'react-markdown';
+import ReactMarkdown, { type Components } from 'react-markdown';
 import { ArrowLeft, ExternalLink, Calendar, CheckCircle2, CircleDashed } from 'lucide-react';
+
+const markdownComponents: Components = {
+  // Schematics are too detailed to read inline, so each image opens at full size.
+  img: ({ src, alt }) => (
+    <a href={src} target="_blank" rel="noreferrer">
+      <img src={src} alt={alt ?? ''} loading="lazy" className="border border-border" />
+    </a>
+  ),
+};
 
 export default function Projects() {
   const [match, params] = useRoute('/projects/:slug');
@@ -51,8 +60,14 @@ export default function Projects() {
           </div>
         </header>
 
+        {project.image && (
+          <a href={project.image} target="_blank" rel="noreferrer" className="block mb-10 border border-border bg-card p-4">
+            <img src={project.image} alt={project.imageAlt || project.title} className="mx-auto max-h-[560px] w-auto" />
+          </a>
+        )}
+
         <article className="prose prose-invert max-w-none pb-20 prose-p:text-muted-foreground prose-headings:text-foreground prose-headings:font-bold prose-headings:tracking-tight prose-a:text-primary hover:prose-a:text-primary/80 prose-code:text-primary prose-code:bg-primary/10 prose-code:px-1 prose-pre:bg-card prose-pre:border prose-pre:border-border prose-hr:border-border prose-strong:text-foreground">
-          <ReactMarkdown>{project.content}</ReactMarkdown>
+          <ReactMarkdown components={markdownComponents}>{project.content}</ReactMarkdown>
         </article>
       </div>
     );

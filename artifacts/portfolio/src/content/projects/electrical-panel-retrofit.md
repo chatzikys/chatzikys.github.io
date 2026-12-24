@@ -4,9 +4,9 @@ description: "Designed, wired, and assembled a dual-rail residential distributio
 tags: ["Electrical Panel", "Distribution Board", "Panel Wiring", "ELOT HD 384", "Residential", "Protection"]
 date: "Aug 2023"
 status: "Complete"
+image: "/projects/electrical-panel-retrofit.jpg"
+imageAlt: "Finished residential distribution board with two DIN rails of circuit breakers"
 ---
-
-# Residential Electrical Panel Retrofit
 
 I designed and built this residential distribution board as a complete panel overhaul. The project involved laying out the component architecture, planning a compliant protection scheme, and executing clean, structured wiring across two DIN rails.
 
@@ -14,7 +14,7 @@ I designed and built this residential distribution board as a complete panel ove
 
 The board's architecture and safety measures were designed according to the **Greek Standard ΕΛΟΤ HD 384** (*Requirements for Electrical Installations*):
 
-* **Centralized RCD Protection:** In accordance with ΕΛΟΤ HD 384 rules for residential safety, the entire board is protected by a the means of a Residual Current Device. Operating at IΔₙ = 30 mA, it provides essential protection against indirect contact, insulation faults, and earth leakage across all downstream branch circuits.
+* **Centralized RCD Protection:** In accordance with ΕΛΟΤ HD 384 rules for residential safety, the entire board is protected by a Residual Current Device. Operating at IΔₙ = 30 mA, it provides essential protection against indirect contact, insulation faults, and earth leakage across all downstream branch circuits.
 * **Overcurrent & Short-Circuit Protection:** Individual single-pole Miniature Circuit Breakers (MCBs) protect downstream lighting, general sockets, and dedicated high-power appliance circuits.
 
 
@@ -32,7 +32,3 @@ Before energization, pre-commissioning verification was carried out as mandated 
 * **Continuity & Earth Loop Testing:** Confirmed low-resistance end-to-end ground continuity on all protective conductors (PE).
 * **Insulation Resistance (IR):** Verified high dielectric integrity between Live–Neutral, Live–Earth, and Neutral–Earth lines.
 * **RCD Trip Testing:** Tested the single RCD's trip currents (IΔₙ) and response times using an RCD tester to ensure guaranteed fault clearing.
-
-## Images
-
-![Electrical Panel Retrofit](/projects/electrical-panel-retrofit.jpg)
