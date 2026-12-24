@@ -26,7 +26,6 @@ date: "Month YYYY – Month YYYY"
 status: "Complete"   ← or "In Progress"
 image: "/projects/your-image-name.jpg"   ← optional main photo, shown at the top
 imageAlt: "Short description of the photo"
-keyFigure: "2 × 4.8 kW"   ← optional short technical value for the home page slider
 ---
 ```
 

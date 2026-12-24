@@ -7,7 +7,6 @@ export interface Project {
   status: string;
   image: string;
   imageAlt: string;
-  keyFigure: string;
   content: string;
 }
 
@@ -73,7 +72,6 @@ export function getProjects(): Project[] {
       status: typeof data.status === 'string' ? data.status : 'Unknown',
       image: typeof data.image === 'string' ? data.image : '',
       imageAlt: typeof data.imageAlt === 'string' ? data.imageAlt : '',
-      keyFigure: typeof data.keyFigure === 'string' ? data.keyFigure : '',
       content,
     };
   });

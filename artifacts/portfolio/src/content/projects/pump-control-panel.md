@@ -6,7 +6,6 @@ date: "Aug 2025 – Sep 2025"
 status: "Complete"
 image: "/projects/pump-control-panel.jpg"
 imageAlt: "Inside of one of the two pump control panels, with a star–delta starter for each pump"
-keyFigure: "2 × 4.8 kW, Y–Δ"
 ---
 
 I designed and built two identical motor control panels for pump applications. Each panel runs two pumps in alternating operation, with a star–delta starter for each pump to reduce starting current. The photo and schematic show one of the two panels.

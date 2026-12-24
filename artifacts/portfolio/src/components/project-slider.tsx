@@ -79,9 +79,8 @@ export function ProjectSlider({ projects }: { projects: Project[] }) {
       </div>
 
       <div className="col-span-2 border-t border-foreground flex items-stretch">
-        <Link href={`/projects/${project.slug}`} className="flex-1 min-w-0 px-3 py-2.5 hover:underline underline-offset-4">
-          <span className="block font-semibold leading-snug">{project.title}</span>
-          <span className="block font-mono text-[13px] mt-0.5">{project.keyFigure || project.date}</span>
+        <Link href={`/projects/${project.slug}`} className="flex-1 min-w-0 min-h-12 flex items-center px-3 py-2.5 hover:underline underline-offset-4">
+          <span className="font-semibold leading-snug">{project.title}</span>
         </Link>
         {many && (
           <div className="flex border-l border-foreground divide-x divide-foreground">

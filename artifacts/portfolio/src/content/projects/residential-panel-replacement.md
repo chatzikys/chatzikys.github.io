@@ -6,7 +6,6 @@ date: "Aug 2026"
 status: "Complete"
 image: "/projects/residential-panel-replacement.jpg"
 imageAlt: "New two-row home distribution board with eight circuit breakers on the upper row"
-keyFigure: "8 circuit breakers, 2 rows"
 ---
 
 I replaced an old single-row home panel with a new flush-mounted, two-row distribution board, and did the whole job myself.
