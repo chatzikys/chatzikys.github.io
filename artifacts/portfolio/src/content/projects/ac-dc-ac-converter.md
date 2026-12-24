@@ -1,6 +1,7 @@
 ---
 title: "AC/DC/AC Converter Study"
 description: "Analysed and simulated a DC link between two electrical networks, and designed a filter that reduces its harmonics."
+category: "coursework"
 tags: ["Power Electronics", "Simulation", "Harmonics", "Filter Design", "University Project"]
 date: "Feb 2026"
 status: "Complete"

@@ -1,6 +1,7 @@
 ---
 title: "Lightning Protection Study"
 description: "Designed the lightning and surge protection for a shopping centre with rooftop solar and EV chargers, following ELOT EN IEC 62305."
+category: "coursework"
 tags: ["Lightning Protection", "Earthing", "Surge Protection", "IEC 62305", "University Project"]
 date: "Jun 2026"
 status: "Complete"

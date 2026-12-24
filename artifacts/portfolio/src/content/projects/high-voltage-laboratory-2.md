@@ -1,7 +1,7 @@
 ---
 title: "High Voltage II Laboratory"
 description: "Compared voltage dividers, studied corona, and tested insulators, oil and air gaps, as part of a team of five."
-category: "lab"
+category: "coursework"
 tags: ["High Voltage", "Testing", "Insulation", "University Labs"]
 date: "Apr 2026 – Jun 2026"
 status: "Complete"

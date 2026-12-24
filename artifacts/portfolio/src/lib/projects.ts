@@ -1,8 +1,8 @@
 export interface Project {
   slug: string;
   title: string;
-  /** Labs are listed in their own section of the projects page. */
-  category: 'project' | 'lab';
+  /** Coursework, labs included, is listed in its own section of the projects page. */
+  category: 'project' | 'coursework';
   description: string;
   tags: string[];
   date: string;
@@ -70,7 +70,7 @@ export function getProjects(): Project[] {
     return {
       slug,
       title: typeof data.title === 'string' ? data.title : 'Untitled',
-      category: data.category === 'lab' ? 'lab' : 'project',
+      category: data.category === 'coursework' ? 'coursework' : 'project',
       description: typeof data.description === 'string' ? data.description : '',
       tags: Array.isArray(data.tags) ? data.tags.filter((tag): tag is string => typeof tag === 'string') : [],
       date: typeof data.date === 'string' ? data.date : '',

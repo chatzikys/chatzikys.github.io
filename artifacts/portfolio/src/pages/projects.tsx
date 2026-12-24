@@ -86,7 +86,7 @@ function ProjectCard({ project }: { project: Project }) {
 }
 
 const projects = getProjects().filter((project) => project.category === 'project');
-const labs = getProjects().filter((project) => project.category === 'lab');
+const coursework = getProjects().filter((project) => project.category === 'coursework');
 
 export default function Projects() {
   const [match, params] = useRoute('/projects/:slug');
@@ -110,9 +110,9 @@ export default function Projects() {
       <div className="space-y-10">
         {projects.map((project) => <ProjectCard key={project.slug} project={project} />)}
       </div>
-      <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mt-20 mb-10">Labs</h2>
+      <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mt-20 mb-10">Coursework</h2>
       <div className="space-y-10">
-        {labs.map((lab) => <ProjectCard key={lab.slug} project={lab} />)}
+        {coursework.map((project) => <ProjectCard key={project.slug} project={project} />)}
       </div>
     </div>
   );

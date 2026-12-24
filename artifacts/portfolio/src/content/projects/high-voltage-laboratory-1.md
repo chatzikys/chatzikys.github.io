@@ -1,7 +1,7 @@
 ---
 title: "High Voltage I Laboratory"
 description: "Generated and measured AC, DC and impulse high voltages, and produced impulse currents, as part of a team of five."
-category: "lab"
+category: "coursework"
 tags: ["High Voltage", "Testing", "Measurement", "University Labs"]
 date: "Nov 2025 – Dec 2025"
 status: "Complete"
