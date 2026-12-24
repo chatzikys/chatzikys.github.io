@@ -84,11 +84,11 @@ export default function Resume() {
         <Section title="Experience">
           {cv.experience.map((entry) => <Entry key={entry.title} {...entry} />)}
         </Section>
-        <Section title="Projects">
-          {cv.projects.map((entry) => <Entry key={entry.title} {...entry} />)}
-        </Section>
         <Section title="Education">
           {cv.education.map((entry) => <Entry key={entry.title} {...entry} />)}
+        </Section>
+        <Section title="Labs and course projects">
+          {cv.coursework.map((entry) => <Entry key={entry.title} {...entry} />)}
         </Section>
         <Section title="Volunteering">
           {cv.volunteering.map((entry) => <Entry key={entry.title} {...entry} />)}

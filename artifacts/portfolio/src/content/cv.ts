@@ -44,30 +44,6 @@ export const cv = {
     },
   ] as CvEntry[],
 
-  projects: [
-    {
-      title: 'Residential panel replacement',
-      date: 'Aug 2026',
-      points: [
-        'Replaced an old single-row home panel with a flush-mounted two-row board: eight circuit breakers, up from four, with residual-current protection.',
-      ],
-    },
-    {
-      title: 'Pump control panels',
-      date: 'Aug 2025 – Sep 2025',
-      points: [
-        'Designed, wired and tested two star–delta panels, each alternating two 4.8 kW pumps.',
-      ],
-    },
-    {
-      title: 'Residential distribution board',
-      date: 'Aug 2023',
-      points: [
-        'Rebuilt a two-rail board to ELOT HD 384 with 30 mA RCD protection, then tested it.',
-      ],
-    },
-  ] as CvEntry[],
-
   education: [
     {
       title: 'MEng, Electrical & Computer Engineering',
@@ -82,6 +58,30 @@ export const cv = {
       place: '1st Vocational High School of Neapoli, grade 19.5 / 20',
       date: '2019 – 2022',
       points: [],
+    },
+  ] as CvEntry[],
+
+  coursework: [
+    {
+      title: 'Lightning Protection Study',
+      date: 'Jun 2026',
+      points: [
+        'Individual project: lightning, earthing and surge protection for a shopping centre with rooftop solar and EV chargers, to ELOT EN IEC 62305.',
+      ],
+    },
+    {
+      title: 'High Voltage Laboratory',
+      date: 'Nov 2025 – Jun 2026',
+      points: [
+        'Team of five: impulse voltage and current tests, insulator string flashover, air-gap breakdown.',
+      ],
+    },
+    {
+      title: 'AC/DC/AC Converter Study',
+      date: 'Feb 2026',
+      points: [
+        'Individual assignment: simulated an 87 kW DC link and designed a harmonic filter for it.',
+      ],
     },
   ] as CvEntry[],
 
