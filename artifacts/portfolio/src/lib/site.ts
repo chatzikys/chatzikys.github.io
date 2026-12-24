@@ -4,7 +4,7 @@ export const SITE = {
   name: 'Stefanos Chatzikyriakou',
   url: 'https://chatzikys.github.io',
   /** Public contact address. While this is empty, no email is shown anywhere on the site or CV. */
-  email: '' as string,
+  email: 'chatzikyriakoustefanos@gmail.com' as string,
   linkedin: 'https://www.linkedin.com/in/stefanos-chatzikyriakou/',
   cv: '/Stefanos-Chatzikyriakou-CV.pdf',
 };
