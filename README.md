@@ -17,7 +17,6 @@ PORT=3000 pnpm --filter @workspace/portfolio run dev
 |---|---|
 | `pnpm build` | Builds the site into `artifacts/portfolio/dist/public` |
 | `pnpm typecheck` | Checks the TypeScript code |
-| `pnpm --filter @workspace/portfolio run cv` | Prints the built resume page to the CV PDF (needs Google Chrome) |
 
 ## Edit the content
 

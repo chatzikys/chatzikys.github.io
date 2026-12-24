@@ -39,13 +39,6 @@ jobs:
           BASE_PATH: /
         run: pnpm build
 
-      # Prints the resume page to PDF so the download always matches the site.
-      # If this fails, the site still deploys with the PDF saved in public/.
-      - name: Refresh CV PDF
-        continue-on-error: true
-        working-directory: artifacts/portfolio
-        run: pnpm run cv dist/public/Stefanos-Chatzikyriakou-CV.pdf
-
       - uses: actions/upload-pages-artifact@v3
         with:
           path: artifacts/portfolio/dist/public

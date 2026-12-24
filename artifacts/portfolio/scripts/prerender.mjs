@@ -51,6 +51,32 @@ for (const route of routes) {
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, 'index.html'), page(route));
 }
+
+// Addresses that were once public, and the page that replaced them.
+const moved = {
+  '/projects/high-voltage-laboratory-1': '/projects/high-voltage-laboratory',
+  '/projects/high-voltage-laboratory-2': '/projects/high-voltage-laboratory',
+};
+for (const [from, to] of Object.entries(moved)) {
+  if (!routes.includes(to)) throw new Error(`${from} leads to ${to}, which does not exist`);
+  const url = escape(pageUrl(to));
+  fs.mkdirSync(path.join(out, from), { recursive: true });
+  fs.writeFileSync(
+    path.join(out, from, 'index.html'),
+    `<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Page moved | ${escape(SITE.name)}</title>
+    <link rel="canonical" href="${url}" />
+    <meta http-equiv="refresh" content="0; url=${escape(to)}/" />
+  </head>
+  <body><p>This page has moved to <a href="${escape(to)}/">${url}</a>.</p></body>
+</html>
+`,
+  );
+}
+
 fs.writeFileSync(path.join(out, '404.html'), page('/404', { index: false }));
 fs.writeFileSync(
   path.join(out, 'sitemap.xml'),

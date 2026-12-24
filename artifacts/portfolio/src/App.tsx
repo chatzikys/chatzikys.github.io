@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { Route, Switch, Router as WouterRouter, useLocation } from 'wouter';
 import { Layout } from '@/components/layout';
 import { getPageMeta } from '@/lib/site';
@@ -9,8 +9,30 @@ import Projects from '@/pages/projects';
 import Resume from '@/pages/resume';
 import NotFound from '@/pages/not-found';
 
+/** Opens each page at its top, except after Back or Forward. */
+function useScrollToTop(path: string) {
+  const previous = useRef(path);
+  const wentBack = useRef(false);
+
+  useEffect(() => {
+    const onPopState = () => {
+      wentBack.current = true;
+    };
+    // Capturing, so this runs before the router renders the page.
+    window.addEventListener('popstate', onPopState, true);
+    return () => window.removeEventListener('popstate', onPopState, true);
+  }, []);
+
+  useEffect(() => {
+    if (path !== previous.current && !wentBack.current) window.scrollTo(0, 0);
+    previous.current = path;
+    wentBack.current = false;
+  });
+}
+
 function Router() {
   const [location] = useLocation();
+  useScrollToTop(location);
 
   useEffect(() => {
     document.title = getPageMeta(location).title;

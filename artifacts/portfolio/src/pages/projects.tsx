@@ -3,23 +3,28 @@ import { getProjects, getProjectBySlug, type Project } from '@/lib/projects';
 import ReactMarkdown, { type Components } from 'react-markdown';
 import { ArrowLeft } from 'lucide-react';
 
+const captionClass = 'mt-2 text-sm leading-snug text-muted-foreground';
+
 const markdownComponents: Components = {
-  // Photos written on consecutive lines sit side by side.
+  // A figure can't sit inside a paragraph. Photos written on consecutive lines sit side by side.
   p: ({ node, children }) => {
     const images = node?.children.filter((child) => child.type === 'element' && child.tagName === 'img') ?? [];
+    if (images.length === 0) return <p>{children}</p>;
     return images.length > 1 ? (
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6 [&_img]:m-0 [&_img]:w-full [&_img]:h-72 [&_img]:object-cover">
-        {children}
-      </div>
+      <div className="not-prose grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-6 my-8 [&_img]:w-full [&_img]:h-72 [&_img]:object-cover">{children}</div>
     ) : (
-      <p>{children}</p>
+      <div className="not-prose my-8">{children}</div>
     );
   },
   // Schematics are too detailed to read inline, so each image opens at full size.
-  img: ({ src, alt }) => (
-    <a href={src} target="_blank" rel="noreferrer">
-      <img src={src} alt={alt ?? ''} loading="lazy" className="border border-border" />
-    </a>
+  // The Markdown image title is the caption: ![what it shows](/projects/name.png "Caption")
+  img: ({ src, alt, title }) => (
+    <figure>
+      <a href={src} target="_blank" rel="noreferrer">
+        <img src={src} alt={alt ?? ''} loading="lazy" className="border border-border" />
+      </a>
+      {title && <figcaption className={captionClass}>{title}</figcaption>}
+    </figure>
   ),
 };
 
@@ -47,9 +52,12 @@ function ProjectPage({ project }: { project: Project }) {
           <p className="mt-6 text-sm text-muted-foreground">{project.tags.join(', ')}</p>
         </div>
         {project.image && (
-          <a href={project.image} target="_blank" rel="noreferrer">
-            <img src={project.image} alt={project.imageAlt || project.title} className="w-full h-auto" />
-          </a>
+          <figure>
+            <a href={project.image} target="_blank" rel="noreferrer">
+              <img src={project.image} alt={project.imageAlt || project.title} className="w-full h-auto" />
+            </a>
+            {project.imageCaption && <figcaption className={captionClass}>{project.imageCaption}</figcaption>}
+          </figure>
         )}
       </header>
 
@@ -60,7 +68,7 @@ function ProjectPage({ project }: { project: Project }) {
   );
 }
 
-function ProjectCard({ project }: { project: Project }) {
+function ProjectCard({ project, heading: Heading = 'h3' }: { project: Project; heading?: 'h3' | 'h4' }) {
   return (
     <Link
       href={`/projects/${project.slug}`}
@@ -75,9 +83,9 @@ function ProjectCard({ project }: { project: Project }) {
       )}
       <div className="p-6 sm:p-10 flex flex-col justify-center">
         <Facts project={project} />
-        <h3 className="text-2xl sm:text-3xl font-bold tracking-tight mt-2 mb-4 group-hover:underline underline-offset-4 decoration-signal decoration-[3px]">
+        <Heading className="text-2xl sm:text-3xl font-bold tracking-tight mt-2 mb-4 group-hover:underline underline-offset-4 decoration-signal decoration-[3px]">
           {project.title}
-        </h3>
+        </Heading>
         <p className="text-lg text-muted-foreground leading-relaxed">{project.description}</p>
         <p className="mt-6 text-sm text-muted-foreground">{project.tags.join(', ')}</p>
       </div>
@@ -87,6 +95,11 @@ function ProjectCard({ project }: { project: Project }) {
 
 const projects = getProjects().filter((project) => project.category === 'project');
 const coursework = getProjects().filter((project) => project.category === 'coursework');
+// Courses follow their newest project.
+const courses = [...new Set(coursework.map((project) => project.course || 'Other coursework'))].map((name) => ({
+  name,
+  projects: coursework.filter((project) => (project.course || 'Other coursework') === name),
+}));
 
 export default function Projects() {
   const [match, params] = useRoute('/projects/:slug');
@@ -111,8 +124,15 @@ export default function Projects() {
         {projects.map((project) => <ProjectCard key={project.slug} project={project} />)}
       </div>
       <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mt-20 mb-10">Coursework</h2>
-      <div className="space-y-10">
-        {coursework.map((project) => <ProjectCard key={project.slug} project={project} />)}
+      <div className="space-y-14">
+        {courses.map((course) => (
+          <section key={course.name}>
+            <h3 className="text-xl sm:text-2xl font-semibold text-primary mb-5">{course.name}</h3>
+            <div className="space-y-6">
+              {course.projects.map((project) => <ProjectCard key={project.slug} project={project} heading="h4" />)}
+            </div>
+          </section>
+        ))}
       </div>
     </div>
   );

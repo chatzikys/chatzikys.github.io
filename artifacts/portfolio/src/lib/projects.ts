@@ -3,12 +3,16 @@ export interface Project {
   title: string;
   /** Coursework, labs included, is listed in its own section of the projects page. */
   category: 'project' | 'coursework';
+  /** University course that a coursework page belongs to; the projects page groups by it. */
+  course: string;
   description: string;
   tags: string[];
   date: string;
   status: string;
   image: string;
   imageAlt: string;
+  /** Shown under the main image on the project's own page. */
+  imageCaption: string;
   /** 'contain' shows a chart or drawing whole; 'cover' crops a photo to fill the frame. */
   imageFit: 'cover' | 'contain';
   content: string;
@@ -71,12 +75,14 @@ export function getProjects(): Project[] {
       slug,
       title: typeof data.title === 'string' ? data.title : 'Untitled',
       category: data.category === 'coursework' ? 'coursework' : 'project',
+      course: typeof data.course === 'string' ? data.course : '',
       description: typeof data.description === 'string' ? data.description : '',
       tags: Array.isArray(data.tags) ? data.tags.filter((tag): tag is string => typeof tag === 'string') : [],
       date: typeof data.date === 'string' ? data.date : '',
       status: typeof data.status === 'string' ? data.status : 'Unknown',
       image: typeof data.image === 'string' ? data.image : '',
       imageAlt: typeof data.imageAlt === 'string' ? data.imageAlt : '',
+      imageCaption: typeof data.imageCaption === 'string' ? data.imageCaption : '',
       imageFit: data.imageFit === 'contain' ? 'contain' : 'cover',
       content,
     };

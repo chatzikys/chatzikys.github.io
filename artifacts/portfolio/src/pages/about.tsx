@@ -50,13 +50,12 @@ export default function About() {
                 sales, and power systems.
               </p>
               <p>
-                 Alongside my studies I work as a freelance electrical
-                 technician and part-time in technical sales, helping
-                 contractors select electrical equipment. I recently completed
-                 an engineering internship at AMPPE S.A., developing practical
-                 experience in medium-voltage substation maintenance, diagnostic
-                 testing, transformer oil testing, electrical inspections, and
-                 industrial power distribution.
+                 Alongside my studies I work part-time in technical sales,
+                 helping electricians, contractors and engineers choose
+                 electrical equipment, and take on small residential electrical
+                 jobs, mainly in the summer. In 2026 I completed an engineering
+                 internship at AMPPE S.A., where I tested power transformers in
+                 medium-voltage substations.
               </p>
               <p>
                 I enjoy connecting theory with real-world applications and
@@ -76,11 +75,10 @@ export default function About() {
                      Electrical Engineering Intern — AMPPE S.A.
                    </strong>
                    <span className="text-muted-foreground leading-relaxed block">
-                     Preventive maintenance and diagnostic testing on
-                     medium-voltage substations, including transformer
-                     insulation and dielectric oil testing, electrical
-                     installation inspections, schematic interpretation, and
-                     commissioning.{" "}
+                     Tested power transformers in medium-voltage substations
+                     during preventive maintenance, ran dielectric tests on
+                     transformer oil, and supported inspections, electrical
+                     assembly and commissioning.{" "}
                      <span className="text-foreground font-medium">
                        Jul 2026 – Aug 2026
                      </span>
@@ -90,12 +88,13 @@ export default function About() {
               <li className="flex gap-4 p-4 border border-border bg-card">
                 <div>
                   <strong className="text-foreground font-sans text-base block mb-1">
-                    Sales Associate — myFOS O.E.
+                    Sales Associate (part-time) — myFOS O.E.
                   </strong>
                   <span className="text-muted-foreground leading-relaxed block">
-                    Technical sales of electrical equipment, switchgear, and
-                    lighting systems. Advising electricians, contractors, and
-                    engineers on product selection and installation practices.{" "}
+                    Advise electricians, contractors and engineers on
+                    switchgear, lighting and installation materials, matching
+                    products to technical specifications and project
+                    requirements.{" "}
                     <span className="text-foreground font-medium">
                       Feb 2024 – Present
                     </span>
@@ -108,8 +107,9 @@ export default function About() {
                      Freelance Electrical Technician
                    </strong>
                    <span className="text-muted-foreground leading-relaxed block">
-                     Residential installations, structured cabling, FTTH
-                     infrastructure, panel upgrades, fault diagnosis and repairs.{" "}
+                     Small residential jobs, mainly in the summer: installation
+                     and repair, fault diagnosis, panel upgrades, lighting and
+                     wiring changes, structured cabling and FTTH.{" "}
                      <span className="text-foreground font-medium">
                        Jul 2022 – Present
                      </span>
@@ -124,9 +124,9 @@ export default function About() {
               Awards
             </h2>
             <ul className="space-y-2 text-muted-foreground leading-relaxed">
-              {cv.awards.map((award) => (
-                <li key={award} className="flex gap-4">
-                  {award}
+              {cv.awards.map(({ title, place, date }) => (
+                <li key={title}>
+                  <span className="text-foreground font-medium">{title}</span>, {place} ({date})
                 </li>
               ))}
             </ul>

@@ -6,6 +6,7 @@ date: "Aug 2026"
 status: "Complete"
 image: "/projects/residential-panel-replacement.jpg"
 imageAlt: "New two-row home distribution board with eight circuit breakers on the upper row"
+imageCaption: "The new two-row board."
 ---
 
 ## The New Board
@@ -16,4 +17,4 @@ imageAlt: "New two-row home distribution board with eight circuit breakers on th
 
 ## Before
 
-![The old single-row panel before the replacement, with four circuit breakers](/projects/residential-panel-replacement-before.jpg)
+![The old single-row panel before the replacement, with four circuit breakers](/projects/residential-panel-replacement-before.jpg "The old single-row panel, with four circuit breakers.")

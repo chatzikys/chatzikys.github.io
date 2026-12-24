@@ -6,6 +6,7 @@ date: "Aug 2023"
 status: "Complete"
 image: "/projects/electrical-panel-retrofit.jpg"
 imageAlt: "Finished residential distribution board with two DIN rails of circuit breakers"
+imageCaption: "The finished two-rail distribution board."
 ---
 
 I designed and built this residential distribution board as a complete panel overhaul. The project involved laying out the component architecture, planning a compliant protection scheme, and executing clean, structured wiring across two DIN rails.

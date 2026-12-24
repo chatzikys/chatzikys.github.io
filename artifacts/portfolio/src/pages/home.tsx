@@ -4,8 +4,12 @@ import { ProjectSlider } from '@/components/project-slider';
 import { getProjects } from '@/lib/projects';
 import { SITE } from '@/lib/site';
 
-// Every project with a photo, newest first.
-const sliderProjects = getProjects().filter((project) => project.image);
+// Every project with an image: photos first, then charts and drawings, newest first in each.
+const withImage = getProjects().filter((project) => project.image);
+const sliderProjects = [
+  ...withImage.filter((project) => project.imageFit !== 'contain'),
+  ...withImage.filter((project) => project.imageFit === 'contain'),
+];
 
 export default function Home() {
   return (

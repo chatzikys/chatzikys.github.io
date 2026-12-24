@@ -6,6 +6,7 @@ date: "Aug 2025 – Sep 2025"
 status: "Complete"
 image: "/projects/pump-control-panel.jpg"
 imageAlt: "Inside of one of the two pump control panels, with a star–delta starter for each pump"
+imageCaption: "One of the two finished panels, with a star–delta starter for each pump."
 ---
 
 I designed and built two identical motor control panels for pump applications. Each panel runs two pumps in alternating operation, with a star–delta starter for each pump to reduce starting current. The photo and schematic show one of the two panels.
@@ -29,7 +30,7 @@ Each panel includes:
 - **Thermal overload relay** for each motor
 - **Indicator lights** for power, run, and fault status
 
-![Power circuit schematic of the panel, showing the star–delta starters for pump 1 and pump 2](/projects/pump-power-circuit.png)
+![Power circuit schematic of the panel, showing the star–delta starters for pump 1 and pump 2](/projects/pump-power-circuit.png "Power circuit of the panel, with the star–delta starters of the two pumps.")
 
 ## Why Star–Delta
 

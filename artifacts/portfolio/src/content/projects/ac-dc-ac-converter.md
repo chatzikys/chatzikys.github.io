@@ -1,34 +1,44 @@
 ---
-title: "AC/DC/AC Converter Study"
-description: "Analysed and simulated a DC link between two electrical networks, and designed a filter that reduces its harmonics."
+title: "Power Electronics Study"
+description: "Analysed and simulated an AC/DC/AC converter link between two networks, including thyristor selection, losses and harmonic filtering."
 category: "coursework"
-tags: ["Power Electronics", "Simulation", "Harmonics", "Filter Design", "University Project"]
+course: "Power Electronics"
+tags: ["Power Electronics", "PSIM", "AC/DC/AC Converters", "Thyristors", "Harmonics", "University Project"]
 date: "Feb 2026"
 status: "Complete"
-image: "/projects/converter-voltage.png"
-imageAlt: "Voltage waveforms at the source, the connection point and the converter, showing the distortion the converter causes"
+image: "/projects/converter-model.png"
+imageAlt: "Simulation circuit in PSIM with the two converters, the DC link, the control circuits and the filter"
+imageCaption: "The simulation model in PSIM. Top: the two networks, the two converters and the DC link between them. Below: the control circuits and the harmonic filter."
 imageFit: "contain"
 ---
 
-This was my individual assignment for the Power Electronics course at Aristotle University of Thessaloniki. It studies a DC link that carries power between two AC networks. Two six-pulse thyristor converters are used, one working as a rectifier and the other as an inverter.
+**Programs:** PSIM for the simulation, Python for the harmonic analysis
 
-![Simplified circuit of the two converters and the DC link between the networks](/projects/converter-circuit.png)
+This was my individual assignment for the Power Electronics course at Aristotle University of Thessaloniki. It studies an AC/DC/AC converter link, where a DC link carries power between two AC networks. Two six-pulse thyristor converters are used, one working as a rectifier and the other as an inverter.
 
-## Analysis and Simulation
+![Simplified circuit of the two converters and the DC link between the networks](/projects/converter-circuit.png "Simplified circuit of the two converters and the DC link.")
 
-I calculated how the converters operate, selected the thyristors and estimated the losses. I then simulated the circuit and compared the waveforms with the theory.
+## Operation
 
-![Current of one phase, with the calculated and simulated waveforms drawn together](/projects/converter-line-current.png)
+I calculated the firing, commutation and extinction angles of the converters, and the simulation confirmed them. The power can also flow the other way. The current in the DC link keeps its direction, and only the firing angles change.
+
+![Current of one phase, with the calculated and simulated waveforms drawn together](/projects/converter-line-current.png "Current of one phase, calculated and simulated.")
+
+## Thyristors and Cooling
+
+I selected the thyristors from their voltage and current, then estimated their losses. The heat sink they need can only be cooled with forced air.
 
 ## Harmonics and Filter
 
-Converters like these draw a current that isn't a clean sine wave, which distorts the voltage of the network. I analysed the harmonics with a Fourier transform in Python, then designed a passive filter for the 5th harmonic, the strongest one.
+Converters like these draw a current that isn't a clean sine wave, which distorts the voltage of both networks.
 
-In the simulation, the filter clearly reduced the 5th harmonic and the total distortion, and brought the power factor close to one. Some of the higher harmonics rose slightly.
+![Voltage at the source, at the connection point and at the converter, showing the distortion the converter causes](/projects/converter-voltage.png "Voltage at the source, at the connection point and at the converter. The distortion grows closer to the converter.")
 
-![Harmonic analysis of the network current without the filter](/projects/converter-harmonics-before.png)
+I analysed the harmonics with a Fourier transform, then designed a passive filter for the 5th harmonic, the strongest one. In the simulation, the filter clearly reduced the 5th harmonic, the total distortion and the reactive power, and brought the power factor close to one. Some of the higher harmonics rose slightly.
 
-![Harmonic analysis of the network current with the filter, where the 5th harmonic is much lower](/projects/converter-harmonics-after.png)
+![Harmonic analysis of the network current without the filter](/projects/converter-harmonics-before.png "Harmonics of the network current without the filter.")
+
+![Harmonic analysis of the network current with the filter, where the 5th harmonic is much lower](/projects/converter-harmonics-after.png "With the filter, the 5th harmonic is much lower.")
 
 ## Skills
 
