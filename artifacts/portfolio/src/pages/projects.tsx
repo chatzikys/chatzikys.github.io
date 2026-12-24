@@ -50,6 +50,18 @@ function ProjectPage({ project }: { project: Project }) {
           <h1 className="text-4xl sm:text-5xl font-bold mt-3 mb-5 tracking-tight leading-[1.05]">{project.title}</h1>
           <p className="text-lg text-muted-foreground leading-relaxed max-w-xl">{project.description}</p>
           <p className="mt-6 text-sm text-muted-foreground">{project.tags.join(', ')}</p>
+          {project.reports.length > 0 && (
+            <div className="mt-8">
+              <h2 className="font-semibold">Full reports (PDF, in Greek)</h2>
+              <ul className="mt-2 space-y-2">
+                {project.reports.map(({ label, file }) => (
+                  <li key={file}>
+                    <a href={file} className="font-medium text-primary underline underline-offset-4 hover:text-foreground">{label}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
         {project.image && (
           <figure>

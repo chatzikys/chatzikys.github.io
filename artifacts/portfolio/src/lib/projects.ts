@@ -15,6 +15,8 @@ export interface Project {
   imageCaption: string;
   /** 'contain' shows a chart or drawing whole; 'cover' crops a photo to fill the frame. */
   imageFit: 'cover' | 'contain';
+  /** Full reports, linked at the top of the project's own page. */
+  reports: { label: string; file: string }[];
   content: string;
 }
 
@@ -84,6 +86,11 @@ export function getProjects(): Project[] {
       imageAlt: typeof data.imageAlt === 'string' ? data.imageAlt : '',
       imageCaption: typeof data.imageCaption === 'string' ? data.imageCaption : '',
       imageFit: data.imageFit === 'contain' ? 'contain' : 'cover',
+      // Each one is written as "Label | /projects/file.pdf"
+      reports: (Array.isArray(data.reports) ? data.reports : []).map((report: string) => {
+        const [label, file = ''] = report.split('|').map((part) => part.trim());
+        return { label, file };
+      }),
       content,
     };
   });

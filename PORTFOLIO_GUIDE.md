@@ -30,6 +30,7 @@ imageCaption: "Caption"                 ← optional, shown under the main photo
 category: "coursework"                  ← optional, lists the page under "Coursework" instead of the main projects
 course: "Power Electronics"             ← for coursework: pages with the same course are grouped together
 imageFit: "contain"                     ← optional, for charts and drawings: shows the whole image instead of cropping it
+reports: ["Label | /projects/report.pdf"] ← optional, links to full reports at the top of the page; no commas in a label
 ---
 ```
 

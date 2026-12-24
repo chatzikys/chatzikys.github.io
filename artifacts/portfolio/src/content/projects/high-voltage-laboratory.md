@@ -9,6 +9,7 @@ status: "Complete"
 image: "/projects/high-voltage-discharge.jpg"
 imageAlt: "Bright electrical discharge in the high voltage laboratory, with the large impulse generator lit up behind it"
 imageCaption: "A discharge in the high voltage laboratory, with the large impulse generator behind it."
+reports: ["High Voltage I: generating DC high voltage | /projects/high-voltage-dc-generation-report.pdf", "High Voltage II: voltage along an insulator string | /projects/high-voltage-insulator-string-report.pdf"]
 ---
 
 These are the laboratory exercises of the courses High Voltage I and II at Aristotle University of Thessaloniki. We worked as a team of five.
@@ -31,8 +32,6 @@ We generated AC high voltage and compared different ways of measuring it, includ
 ### Generating DC High Voltage
 
 We built and compared rectifier circuits, from a simple half-wave rectifier to a two-stage Cockcroft-Walton multiplier.
-
-[Read the full report: DC high voltage generation (PDF, in Greek)](/projects/high-voltage-dc-generation-report.pdf)
 
 ![Greinacher rectifier circuit in the laboratory](/projects/high-voltage-greinacher.jpg "Greinacher rectifier circuit.")
 ![Two-stage Cockcroft-Walton circuit in the laboratory](/projects/high-voltage-cockcroft-walton.jpg "Two-stage Cockcroft-Walton multiplier.")
@@ -68,8 +67,6 @@ We studied corona discharge under AC and impulse voltage with a corona cage, and
 ### Insulator Strings
 
 We tested a string of disc insulators until it flashed over, and measured how unevenly the voltage is shared along it. A circuit simulation gave a similar result.
-
-[Read the full report: insulator string (PDF, in Greek)](/projects/high-voltage-insulator-string-report.pdf)
 
 ![Setup for testing the insulator string](/projects/high-voltage-insulator-setup.jpg "Setup for testing the insulator string.")
 
