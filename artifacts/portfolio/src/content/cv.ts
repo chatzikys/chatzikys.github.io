@@ -21,7 +21,7 @@ export const cv = {
         'Supported preventive maintenance and electrical testing of medium-voltage substations.',
         'Measured insulation resistance, winding resistance and turns ratio on power transformers.',
         'Sampled transformer oil and ran dielectric tests to assess insulation condition.',
-        'Worked from single-line diagrams and schematics during inspections, assembly and commissioning.',
+        'Used single-line diagrams and schematics in inspections, assembly and commissioning.',
       ],
     },
     {
@@ -46,6 +46,13 @@ export const cv = {
 
   projects: [
     {
+      title: 'Residential panel replacement',
+      date: 'Aug 2026',
+      points: [
+        'Replaced an old single-row home panel with a flush-mounted two-row board: eight circuit breakers, up from four, with residual-current protection.',
+      ],
+    },
+    {
       title: 'Pump control panels',
       date: 'Aug 2025 – Sep 2025',
       points: [
@@ -56,7 +63,7 @@ export const cv = {
       title: 'Residential distribution board',
       date: 'Aug 2023',
       points: [
-        'Designed and rebuilt a two-rail board to ELOT HD 384 with 30 mA RCD protection, then tested earth continuity, insulation resistance and RCD tripping.',
+        'Rebuilt a two-rail board to ELOT HD 384 with 30 mA RCD protection; tested earth continuity, insulation and RCD tripping.',
       ],
     },
   ] as CvEntry[],
@@ -78,16 +85,26 @@ export const cv = {
     },
   ] as CvEntry[],
 
+  volunteering: [
+    {
+      title: 'Member, Activities team',
+      place: 'IEEE Power & Energy Society Student Branch Chapter, AUTH',
+      date: '2026',
+      points: [],
+    },
+  ] as CvEntry[],
+
   skills: [
-    { label: 'Software', items: ['DIgSILENT PowerFactory', 'ATP-EMTP'] },
+    { label: 'Software', items: ['DIgSILENT PowerFactory', 'ATP-EMTP', 'Fusion 360 (3D CAD)'] },
     {
       label: 'Testing',
       items: ['Insulation resistance', 'winding resistance', 'turns ratio', 'dielectric oil tests', 'RCD tests'],
     },
     {
       label: 'Practical',
-      items: ['Panel design and wiring', 'star–delta motor control', 'schematics and single-line diagrams', 'structured cabling and FTTH'],
+      items: ['Panel design and wiring', 'star–delta motor control', 'schematics and single-line diagrams', 'structured cabling and FTTH', 'PCB making and soldering', '3D printing'],
     },
+    { label: 'Driving licence', items: ['category B'] },
   ],
 
   awards: [
@@ -97,6 +114,6 @@ export const cv = {
 
   languages: [
     { name: 'Greek', level: 'native' },
-    { name: 'English', level: 'professional working proficiency' },
+    { name: 'English', level: 'C2' },
   ],
 };

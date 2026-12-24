@@ -8,9 +8,9 @@ const muted = 'text-muted-foreground print:text-gray-700';
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="grid grid-cols-1 sm:grid-cols-[130px_1fr] print:grid-cols-[92px_1fr] gap-x-6 gap-y-3 border-t border-border print:border-gray-300 pt-5 mt-6 print:pt-[9px] print:mt-[11px]">
+    <section className="grid grid-cols-1 sm:grid-cols-[130px_1fr] print:grid-cols-[92px_1fr] gap-x-6 gap-y-3 border-t border-border print:border-gray-300 pt-5 mt-6 print:pt-[5px] print:mt-[6px]">
       <h2 className="font-bold text-primary print:text-[10pt] print:text-amber-700">{title}</h2>
-      <div className="space-y-5 print:space-y-[8px]">{children}</div>
+      <div className="space-y-5 print:space-y-[5px]">{children}</div>
     </section>
   );
 }
@@ -22,12 +22,14 @@ function Entry({ title, place, date, points }: CvEntry) {
         <h3 className="font-bold print:text-[10pt]">{title}</h3>
         <span className={`text-sm print:text-[9pt] shrink-0 ${muted}`}>{date}</span>
       </div>
-      {place && <p className={`text-sm print:text-[9.5pt] ${muted}`}>{place}</p>}
-      <ul className={`mt-2 print:mt-[2px] space-y-1 print:space-y-0 text-sm print:text-[9.5pt] leading-relaxed print:leading-[1.42] ${muted} ${points.length > 1 ? 'list-disc ml-4' : ''}`}>
-        {points.map((point) => (
-          <li key={point}>{point}</li>
-        ))}
-      </ul>
+      {place && <p className={`text-sm print:text-[9.5pt] print:leading-[1.36] ${muted}`}>{place}</p>}
+      {points.length > 0 && (
+        <ul className={`mt-2 print:mt-[2px] space-y-1 print:space-y-0 text-sm print:text-[9.5pt] leading-relaxed print:leading-[1.36] ${muted} ${points.length > 1 ? 'list-disc ml-4' : ''}`}>
+          {points.map((point) => (
+            <li key={point}>{point}</li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }
@@ -87,6 +89,9 @@ export default function Resume() {
         </Section>
         <Section title="Education">
           {cv.education.map((entry) => <Entry key={entry.title} {...entry} />)}
+        </Section>
+        <Section title="Volunteering">
+          {cv.volunteering.map((entry) => <Entry key={entry.title} {...entry} />)}
         </Section>
         <Section title="Skills">
           <dl className="space-y-2 print:space-y-[1px] text-sm print:text-[9.5pt] leading-relaxed print:leading-[1.42]">
