@@ -26,6 +26,7 @@ date: "Month YYYY – Month YYYY"
 status: "Complete"   ← or "In Progress"
 image: "/projects/your-image-name.jpg"   ← optional main photo, shown at the top
 imageAlt: "Short description of the photo"
+imageFit: "contain"                     ← optional, for charts and drawings: shows the whole image instead of cropping it
 ---
 ```
 

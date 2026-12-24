@@ -79,7 +79,7 @@ export default function Projects() {
               <img
                 src={project.image}
                 alt={project.imageAlt || project.title}
-                className="w-full h-72 md:h-[400px] object-cover"
+                className={`w-full h-72 md:h-[400px] ${project.imageFit === 'contain' ? 'object-contain bg-white p-4' : 'object-cover'}`}
               />
             )}
             <div className="p-6 sm:p-10 flex flex-col justify-center">

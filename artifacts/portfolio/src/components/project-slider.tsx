@@ -73,7 +73,7 @@ export function ProjectSlider({ projects }: { projects: Project[] }) {
             href={`/projects/${p.slug}`}
             className="w-full shrink-0 snap-start snap-always focus-visible:outline-offset-[-5px]"
           >
-            <img src={p.image} alt={p.imageAlt || p.title} className="w-full aspect-[3/4] object-cover" />
+            <img src={p.image} alt={p.imageAlt || p.title} className={`w-full aspect-[3/4] ${p.imageFit === 'contain' ? 'object-contain bg-white p-3' : 'object-cover'}`} />
           </Link>
         ))}
       </div>

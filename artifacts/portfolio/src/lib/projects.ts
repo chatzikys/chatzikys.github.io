@@ -7,6 +7,8 @@ export interface Project {
   status: string;
   image: string;
   imageAlt: string;
+  /** 'contain' shows a chart or drawing whole; 'cover' crops a photo to fill the frame. */
+  imageFit: 'cover' | 'contain';
   content: string;
 }
 
@@ -56,7 +58,7 @@ function endTime(date: string): number {
 const projectFiles = import.meta.glob('../content/projects/*.md', { query: '?raw', import: 'default', eager: true });
 
 export function getProjects(): Project[] {
-  const projects = Object.entries(projectFiles).map(([path, rawContent]) => {
+  const projects = Object.entries(projectFiles).map(([path, rawContent]): Project => {
     // Extract slug from path
     const slug = path.split('/').pop()?.replace('.md', '') || '';
 
@@ -72,6 +74,7 @@ export function getProjects(): Project[] {
       status: typeof data.status === 'string' ? data.status : 'Unknown',
       image: typeof data.image === 'string' ? data.image : '',
       imageAlt: typeof data.imageAlt === 'string' ? data.imageAlt : '',
+      imageFit: data.imageFit === 'contain' ? 'contain' : 'cover',
       content,
     };
   });
