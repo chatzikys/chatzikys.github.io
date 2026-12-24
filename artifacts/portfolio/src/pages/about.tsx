@@ -1,46 +1,37 @@
-import { Zap } from "lucide-react";
 import { cv } from "@/content/cv";
 
 export default function About() {
   return (
-    <div className="max-w-4xl mx-auto animate-in fade-in slide-in-from-bottom-4 duration-500">
+    <div className="max-w-4xl mx-auto">
       <div className="mb-12">
-        <h1 className="text-4xl font-bold tracking-tight">ABOUT</h1>
+        <h1 className="text-4xl font-bold tracking-tight">About</h1>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-[250px_1fr] gap-8 md:gap-12 items-start">
         <div className="space-y-6">
-          <div className="aspect-square w-full md:w-[250px] bg-card border border-border flex items-center justify-center relative overflow-hidden group mx-auto md:mx-0">
-            <div className="absolute inset-0 bg-grid-pattern opacity-20"></div>
-            <div className="absolute top-0 left-0 w-2 h-2 border-t-2 border-l-2 border-primary m-2"></div>
-            <div className="absolute top-0 right-0 w-2 h-2 border-t-2 border-r-2 border-primary m-2"></div>
-            <div className="absolute bottom-0 left-0 w-2 h-2 border-b-2 border-l-2 border-primary m-2"></div>
-            <div className="absolute bottom-0 right-0 w-2 h-2 border-b-2 border-r-2 border-primary m-2"></div>
+          <img
+            src="/profile.jpg"
+            alt="Stefanos Chatzikyriakou"
+            width={400}
+            height={400}
+            className="w-full md:w-[250px] aspect-square object-cover border border-border"
+          />
 
-            <span className="font-mono text-6xl font-light tracking-tighter text-muted-foreground group-hover:text-primary transition-colors">
-              <img
-                src="/profile.jpg"
-                alt="Stefanos Chatzikyriakou"
-                className="w-full md:w-[250px] aspect-square object-cover border border-border"
-              />
-            </span>
-          </div>
-
-          <div className="font-mono text-sm border border-border bg-card p-4 space-y-2">
+          <div className="text-sm border border-border bg-card p-4 space-y-2">
             <div className="flex justify-between border-b border-border/50 pb-1">
-              <span className="text-muted-foreground">UNIVERSITY:</span>
-              <span className="text-primary">AUTH</span>
+              <span className="text-muted-foreground">University</span>
+              <span>AUTH</span>
             </div>
             <div className="flex justify-between border-b border-border/50 pb-1">
-              <span className="text-muted-foreground">DEGREE:</span>
+              <span className="text-muted-foreground">Degree</span>
               <span>MEng ECE</span>
             </div>
             <div className="flex justify-between border-b border-border/50 pb-1">
-              <span className="text-muted-foreground">LOCATION:</span>
+              <span className="text-muted-foreground">Location</span>
               <span>Thessaloniki</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-muted-foreground">LANGUAGES:</span>
+              <span className="text-muted-foreground">Languages</span>
               <span>{cv.languages.map(({ name }) => name).join(", ")}</span>
             </div>
           </div>
@@ -48,8 +39,8 @@ export default function About() {
 
         <div className="space-y-10">
           <section>
-            <h2 className="text-xl font-bold flex items-center gap-2 mb-4 border-b border-border pb-2 uppercase">
-              <Zap className="w-5 h-5 text-primary" /> Overview
+            <h2 className="text-xl font-bold mb-4 border-b border-border pb-2">
+              Overview
             </h2>
             <div className="space-y-4 text-muted-foreground leading-relaxed">
               <p>
@@ -75,12 +66,11 @@ export default function About() {
           </section>
 
           <section>
-            <h2 className="text-xl font-bold flex items-center gap-2 mb-4 border-b border-border pb-2 uppercase">
-              <Zap className="w-5 h-5 text-primary" /> Recent Work
+            <h2 className="text-xl font-bold mb-4 border-b border-border pb-2">
+              Recent Work
             </h2>
             <ul className="space-y-4 text-sm">
-               <li className="flex gap-4 p-4 border border-border bg-card/30">
-                 <span className="text-primary mt-1 font-mono">—</span>
+               <li className="flex gap-4 p-4 border border-border bg-card">
                  <div>
                    <strong className="text-foreground font-sans text-base block mb-1">
                      Electrical Engineering Intern — AMPPE S.A.
@@ -91,14 +81,13 @@ export default function About() {
                      insulation and dielectric oil testing, electrical
                      installation inspections, schematic interpretation, and
                      commissioning.{" "}
-                     <span className="text-primary font-mono text-xs">
+                     <span className="text-foreground font-medium">
                        Jul 2026 – Aug 2026
                      </span>
                    </span>
                  </div>
                </li>
-              <li className="flex gap-4 p-4 border border-border bg-card/30">
-                <span className="text-primary mt-1 font-mono">—</span>
+              <li className="flex gap-4 p-4 border border-border bg-card">
                 <div>
                   <strong className="text-foreground font-sans text-base block mb-1">
                     Sales Associate — myFOS O.E.
@@ -107,14 +96,13 @@ export default function About() {
                     Technical sales of electrical equipment, switchgear, and
                     lighting systems. Advising electricians, contractors, and
                     engineers on product selection and installation practices.{" "}
-                    <span className="text-primary font-mono text-xs">
+                    <span className="text-foreground font-medium">
                       Feb 2024 – Present
                     </span>
                   </span>
                 </div>
               </li>
-               <li className="flex gap-4 p-4 border border-border bg-card/30">
-                 <span className="text-primary mt-1 font-mono">—</span>
+               <li className="flex gap-4 p-4 border border-border bg-card">
                  <div>
                    <strong className="text-foreground font-sans text-base block mb-1">
                      Freelance Electrical Technician
@@ -122,7 +110,7 @@ export default function About() {
                    <span className="text-muted-foreground leading-relaxed block">
                      Residential installations, structured cabling, FTTH
                      infrastructure, panel upgrades, fault diagnosis and repairs.{" "}
-                     <span className="text-primary font-mono text-xs">
+                     <span className="text-foreground font-medium">
                        Jul 2022 – Present
                      </span>
                    </span>
@@ -132,21 +120,21 @@ export default function About() {
           </section>
 
           <section>
-            <h2 className="text-xl font-bold flex items-center gap-2 mb-4 border-b border-border pb-2 uppercase">
-              <Zap className="w-5 h-5 text-primary" /> Awards
+            <h2 className="text-xl font-bold mb-4 border-b border-border pb-2">
+              Awards
             </h2>
             <ul className="space-y-2 text-muted-foreground leading-relaxed">
               {cv.awards.map((award) => (
                 <li key={award} className="flex gap-4">
-                  <span className="text-primary font-mono">—</span> {award}
+                  {award}
                 </li>
               ))}
             </ul>
           </section>
 
           <section>
-            <h2 className="text-xl font-bold flex items-center gap-2 mb-4 border-b border-border pb-2 uppercase">
-              <Zap className="w-5 h-5 text-primary" /> Software
+            <h2 className="text-xl font-bold mb-4 border-b border-border pb-2">
+              Software
             </h2>
             <div className="flex flex-wrap gap-2">
               {cv.skills
@@ -154,7 +142,7 @@ export default function About() {
                 ?.items.map((tool) => (
                   <span
                     key={tool}
-                    className="px-3 py-1 bg-secondary text-secondary-foreground text-sm font-mono border border-border"
+                    className="px-3 py-1 bg-secondary text-secondary-foreground text-sm border border-border"
                   >
                     {tool}
                   </span>
@@ -163,8 +151,8 @@ export default function About() {
           </section>
 
           <section>
-            <h2 className="text-xl font-bold flex items-center gap-2 mb-4 border-b border-border pb-2 uppercase">
-              <Zap className="w-5 h-5 text-primary" /> Interests
+            <h2 className="text-xl font-bold mb-4 border-b border-border pb-2">
+              Interests
             </h2>
             <div className="flex flex-wrap gap-2">
               {[
@@ -177,7 +165,7 @@ export default function About() {
               ].map((interest) => (
                 <span
                   key={interest}
-                  className="px-3 py-1 bg-secondary text-secondary-foreground text-sm font-mono border border-border"
+                  className="px-3 py-1 bg-secondary text-secondary-foreground text-sm border border-border"
                 >
                   {interest}
                 </span>

@@ -34,13 +34,13 @@ function Entry({ title, place, date, points }: CvEntry) {
 
 export default function Resume() {
   return (
-    <div className="max-w-4xl mx-auto animate-in fade-in slide-in-from-bottom-4 duration-500 print:max-w-none print:animate-none">
+    <div className="max-w-4xl mx-auto print:max-w-none">
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-12 print:hidden border-b border-border pb-6 gap-4">
-        <p className="text-4xl font-bold tracking-tight">RESUME</p>
+        <p className="text-4xl font-bold tracking-tight">Resume</p>
         <a
           href={SITE.cv}
           download
-          className="flex items-center gap-2 bg-primary text-primary-foreground font-mono text-sm px-4 py-2 hover:bg-primary/90 transition-colors uppercase font-bold"
+          className="flex items-center gap-2 bg-signal text-foreground text-sm px-4 py-2.5 hover:bg-signal/80 transition-colors font-semibold"
         >
           <Download className="w-4 h-4" /> Download PDF
         </a>
