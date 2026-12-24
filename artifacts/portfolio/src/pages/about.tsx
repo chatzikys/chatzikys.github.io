@@ -1,4 +1,5 @@
 import { Zap } from "lucide-react";
+import { cv } from "@/content/cv";
 
 export default function About() {
   return (
@@ -34,9 +35,13 @@ export default function About() {
               <span className="text-muted-foreground">DEGREE:</span>
               <span>MEng ECE</span>
             </div>
-            <div className="flex justify-between">
+            <div className="flex justify-between border-b border-border/50 pb-1">
               <span className="text-muted-foreground">LOCATION:</span>
               <span>Thessaloniki</span>
+            </div>
+            <div className="flex justify-between">
+              <span className="text-muted-foreground">LANGUAGES:</span>
+              <span>{cv.languages.map(({ name }) => name).join(", ")}</span>
             </div>
           </div>
         </div>
@@ -124,6 +129,37 @@ export default function About() {
                  </div>
                </li>
             </ul>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-bold flex items-center gap-2 mb-4 border-b border-border pb-2 uppercase">
+              <Zap className="w-5 h-5 text-primary" /> Awards
+            </h2>
+            <ul className="space-y-2 text-muted-foreground leading-relaxed">
+              {cv.awards.map((award) => (
+                <li key={award} className="flex gap-4">
+                  <span className="text-primary font-mono">—</span> {award}
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-bold flex items-center gap-2 mb-4 border-b border-border pb-2 uppercase">
+              <Zap className="w-5 h-5 text-primary" /> Software
+            </h2>
+            <div className="flex flex-wrap gap-2">
+              {cv.skills
+                .find(({ label }) => label === "Software")
+                ?.items.map((tool) => (
+                  <span
+                    key={tool}
+                    className="px-3 py-1 bg-secondary text-secondary-foreground text-sm font-mono border border-border"
+                  >
+                    {tool}
+                  </span>
+                ))}
+            </div>
           </section>
 
           <section>

@@ -61,14 +61,14 @@ Images in the `public/` folder are served as static files and render automatical
 | Email, LinkedIn, page titles and descriptions | `artifacts/portfolio/src/lib/site.ts` |
 | Name, tagline, bio          | `artifacts/portfolio/src/pages/home.tsx`          |
 | About page, current work    | `artifacts/portfolio/src/pages/about.tsx`         |
-| Resume / CV content         | `artifacts/portfolio/src/pages/resume.tsx`        |
+| Resume / CV content, awards, software, languages | `artifacts/portfolio/src/content/cv.ts` |
 | Nav logo, footer            | `artifacts/portfolio/src/components/layout.tsx`   |
 
 ---
 
 ## The CV PDF
 
-The **Download PDF** button serves `artifacts/portfolio/public/Stefanos-Chatzikyriakou-CV.pdf`. Each deploy to GitHub Pages prints the Resume page again and publishes that version, so you only need to edit `resume.tsx`.
+The **Download PDF** button serves `artifacts/portfolio/public/Stefanos-Chatzikyriakou-CV.pdf`. Each deploy to GitHub Pages prints the Resume page again and publishes that version, so you only need to edit `src/content/cv.ts`. Keep it short enough for one A4 page.
 
 To refresh the saved copy yourself, on a computer with Google Chrome:
 
