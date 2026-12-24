@@ -95,7 +95,7 @@ export const cv = {
   ] as CvEntry[],
 
   skills: [
-    { label: 'Software', items: ['DIgSILENT PowerFactory', 'ATP-EMTP', 'Fusion 360 (3D CAD)'] },
+    { label: 'Software', items: ['DIgSILENT PowerFactory', 'ATP-EMTP', 'AutoCAD', 'Fusion 360 (3D CAD)'] },
     {
       label: 'Testing',
       items: ['Insulation resistance', 'winding resistance', 'turns ratio', 'dielectric oil tests', 'RCD tests'],
