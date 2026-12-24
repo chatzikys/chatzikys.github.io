@@ -60,6 +60,34 @@ function ProjectPage({ project }: { project: Project }) {
   );
 }
 
+function ProjectCard({ project }: { project: Project }) {
+  return (
+    <Link
+      href={`/projects/${project.slug}`}
+      className="group grid grid-cols-1 md:grid-cols-[400px_1fr] bg-card border border-border hover:border-foreground transition-colors"
+    >
+      {project.image && (
+        <img
+          src={project.image}
+          alt={project.imageAlt || project.title}
+          className={`w-full h-72 md:h-[400px] ${project.imageFit === 'contain' ? 'object-contain bg-white p-4' : 'object-cover'}`}
+        />
+      )}
+      <div className="p-6 sm:p-10 flex flex-col justify-center">
+        <Facts project={project} />
+        <h3 className="text-2xl sm:text-3xl font-bold tracking-tight mt-2 mb-4 group-hover:underline underline-offset-4 decoration-signal decoration-[3px]">
+          {project.title}
+        </h3>
+        <p className="text-lg text-muted-foreground leading-relaxed">{project.description}</p>
+        <p className="mt-6 text-sm text-muted-foreground">{project.tags.join(', ')}</p>
+      </div>
+    </Link>
+  );
+}
+
+const projects = getProjects().filter((project) => project.category === 'project');
+const labs = getProjects().filter((project) => project.category === 'lab');
+
 export default function Projects() {
   const [match, params] = useRoute('/projects/:slug');
 
@@ -80,29 +108,11 @@ export default function Projects() {
     <div>
       <h1 className="text-4xl sm:text-5xl font-bold tracking-tight mb-10">Projects</h1>
       <div className="space-y-10">
-        {getProjects().map((project) => (
-          <Link
-            key={project.slug}
-            href={`/projects/${project.slug}`}
-            className="group grid grid-cols-1 md:grid-cols-[400px_1fr] bg-card border border-border hover:border-foreground transition-colors"
-          >
-            {project.image && (
-              <img
-                src={project.image}
-                alt={project.imageAlt || project.title}
-                className={`w-full h-72 md:h-[400px] ${project.imageFit === 'contain' ? 'object-contain bg-white p-4' : 'object-cover'}`}
-              />
-            )}
-            <div className="p-6 sm:p-10 flex flex-col justify-center">
-              <Facts project={project} />
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight mt-2 mb-4 group-hover:underline underline-offset-4 decoration-signal decoration-[3px]">
-                {project.title}
-              </h2>
-              <p className="text-lg text-muted-foreground leading-relaxed">{project.description}</p>
-              <p className="mt-6 text-sm text-muted-foreground">{project.tags.join(', ')}</p>
-            </div>
-          </Link>
-        ))}
+        {projects.map((project) => <ProjectCard key={project.slug} project={project} />)}
+      </div>
+      <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mt-20 mb-10">Labs</h2>
+      <div className="space-y-10">
+        {labs.map((lab) => <ProjectCard key={lab.slug} project={lab} />)}
       </div>
     </div>
   );
