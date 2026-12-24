@@ -28,7 +28,7 @@ const pages: Record<string, PageMeta> = {
   '/projects': {
     title: `Projects | ${SITE.name}`,
     description:
-      'Electrical panels, university coursework and high voltage labs by Stefanos Chatzikyriakou, with photos and schematics.',
+      'Electrical panels, university coursework and high voltage lab work by Stefanos Chatzikyriakou, with photos and schematics.',
   },
   '/resume': {
     title: `Resume | ${SITE.name}`,

@@ -157,7 +157,7 @@ export default function About() {
             <div className="flex flex-wrap gap-2">
               {[
                 "Power Systems",
-                "Medium & High Voltage",
+                "Medium & High Voltages",
                 "Electrical Protection",
                 "Surge & Lightning Protection",
                 "Industrial Electrical Engineering",

@@ -30,7 +30,7 @@ export default function Home() {
           Electrical &amp; Computer Engineering student, <span className="whitespace-nowrap">power systems</span>
         </p>
         <p className="mt-6 text-lg text-muted-foreground max-w-xl leading-relaxed">
-          Studying at Aristotle University of Thessaloniki, with hands-on experience in electrical installations, industrial maintenance, and power systems. Interested in medium &amp; high voltage, electrical protection, and industrial power distribution.
+          Studying at Aristotle University of Thessaloniki, with hands-on experience in electrical installations, industrial maintenance, and power systems. Interested in medium &amp; high voltages, electrical protection, and industrial power distribution.
         </p>
 
         <div className="mt-8 flex flex-wrap gap-4 font-semibold">

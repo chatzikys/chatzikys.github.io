@@ -1,20 +1,20 @@
 ---
-title: "High Voltage Laboratories"
+title: "High Voltage Lab"
 description: "Generated and measured high voltages and impulse currents, and tested insulators, oil and air gaps, as part of a team of five."
 category: "coursework"
-course: "High Voltage I and II"
-tags: ["High Voltage", "Testing", "Measurement", "Insulation", "University Labs"]
+course: "High Voltages I and II"
+tags: ["High Voltages", "Testing", "Measurement", "Insulation", "University Labs"]
 date: "Nov 2025 – Jun 2026"
 status: "Complete"
 image: "/projects/high-voltage-discharge.jpg"
 imageAlt: "Bright electrical discharge in the high voltage laboratory, with the large impulse generator lit up behind it"
 imageCaption: "A discharge in the high voltage laboratory, with the large impulse generator behind it."
-reports: ["High Voltage I: generating DC high voltage | /projects/high-voltage-dc-generation-report.pdf", "High Voltage II: voltage along an insulator string | /projects/high-voltage-insulator-string-report.pdf"]
+reports: ["High Voltages I: generating DC high voltages | /projects/high-voltage-dc-generation-report.pdf", "High Voltages II: voltage along an insulator string | /projects/high-voltage-insulator-string-report.pdf"]
 ---
 
-These are the laboratory exercises of the courses High Voltage I and II at Aristotle University of Thessaloniki. We worked as a team of five.
+These are the laboratory exercises of the courses High Voltages I and II at Aristotle University of Thessaloniki. We worked as a team of five.
 
-## High Voltage I
+## High Voltages I
 
 ### Test Transformers
 
@@ -22,14 +22,14 @@ How transformers connected in cascade reach high test voltages, and how a capaci
 
 ![3D model of test transformers connected in cascade](/projects/high-voltage-test-transformers.jpg "3D model of test transformers connected in cascade.")
 
-### Measuring AC High Voltage
+### Measuring AC High Voltages
 
-We generated AC high voltage and compared different ways of measuring it, including voltage dividers and a sphere gap.
+We generated AC high voltages and compared different ways of measuring them, including voltage dividers and a sphere gap.
 
-![Laboratory setup for generating and measuring AC high voltage](/projects/high-voltage-ac-measurement.jpg "Setup for generating and measuring AC high voltage.")
-![Sphere gap used to measure high voltage](/projects/high-voltage-sphere-gap.jpg "Sphere gap used to measure high voltage.")
+![Laboratory setup for generating and measuring AC high voltages](/projects/high-voltage-ac-measurement.jpg "Setup for generating and measuring AC high voltages.")
+![Sphere gap used to measure high voltages](/projects/high-voltage-sphere-gap.jpg "Sphere gap used to measure high voltages.")
 
-### Generating DC High Voltage
+### Generating DC High Voltages
 
 We built and compared rectifier circuits, from a simple half-wave rectifier to a two-stage Cockcroft-Walton multiplier.
 
@@ -49,9 +49,9 @@ We produced impulse currents with different circuit settings, compared them with
 
 ![Portable impulse current generator](/projects/high-voltage-impulse-current.jpg "Portable impulse current generator.")
 
-## High Voltage II
+## High Voltages II
 
-### Voltage Dividers Under Impulse Voltage
+### Voltage Dividers Under Impulse Voltages
 
 We used a two-stage Marx generator to compare how different types of voltage divider follow a fast impulse.
 
@@ -59,7 +59,7 @@ We used a two-stage Marx generator to compare how different types of voltage div
 
 ### Corona and Insulating Oil
 
-We studied corona discharge under AC and impulse voltage with a corona cage, and tested the breakdown strength of insulating oil following IEC 60156.
+We studied corona discharge under AC and impulse voltages with a corona cage, and tested the breakdown strength of insulating oil following IEC 60156.
 
 ![Corona cage with the conductor in its centre](/projects/high-voltage-corona-cage.jpg "Corona cage, with the conductor in its centre.")
 ![Fresh insulating oil next to oil darkened by testing](/projects/high-voltage-insulating-oil.jpg "Fresh insulating oil next to oil darkened by testing.")
@@ -74,13 +74,13 @@ We tested a string of disc insulators until it flashed over, and measured how un
 
 ### Breakdown in Air Under Pressure
 
-We measured the DC breakdown voltage of small air gaps at different pressures and compared the results with Paschen's law.
+We measured the DC breakdown voltages of small air gaps at different pressures and compared the results with Paschen's law.
 
 ![Setup for the air breakdown tests, with the pressure vessel on the right](/projects/high-voltage-pressure-chamber.jpg "Setup for the air breakdown tests, with the pressure vessel on the right.")
 
 ## Skills
 
-- Working with circuits that generate AC, DC and impulse high voltage
+- Working with circuits that generate AC, DC and impulse high voltages
 - Choosing a suitable method to measure high voltages and fast impulses
 - Testing insulation, and processing the results statistically
 - Checking measurements against theory and simulation

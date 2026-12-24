@@ -11,7 +11,7 @@ export interface CvEntry {
 }
 
 export const cv = {
-  headline: 'Electrical & Computer Engineering Student, Power Systems & High Voltage',
+  headline: 'Electrical & Computer Engineering Student, Power Systems & High Voltages',
 
   education: [
     {
@@ -58,7 +58,7 @@ export const cv = {
   ] as CvEntry[],
 
   skills: [
-    { label: 'Software', items: ['DIgSILENT PowerFactory', 'ATP-EMTP', 'PSIM (Powersim)', 'AutoCAD', 'Fusion 360', 'Python'] },
+    { label: 'Software', items: ['DIgSILENT PowerFactory', 'ATP-EMTP', 'PSIM', 'AutoCAD', 'Fusion 360', 'Python'] },
     {
       label: 'Practical',
       items: ['panel wiring', 'motor control', 'single-line diagrams', 'RCD testing', 'PCB making and soldering'],

@@ -30,9 +30,9 @@ I selected the thyristors from their voltage and current, then estimated their l
 
 ## Harmonics and Filter
 
-Converters like these draw a current that isn't a clean sine wave, which distorts the voltage of both networks.
+Converters like these draw a current that isn't a clean sine wave, which distorts the voltages of both networks.
 
-![Voltage at the source, at the connection point and at the converter, showing the distortion the converter causes](/projects/converter-voltage.png "Voltage at the source, at the connection point and at the converter. The distortion grows closer to the converter.")
+![Voltages at the source, at the connection point and at the converter, showing the distortion the converter causes](/projects/converter-voltage.png "Voltages at the source, at the connection point and at the converter. The distortion grows closer to the converter.")
 
 I analysed the harmonics with a Fourier transform, then designed a passive filter for the 5th harmonic, the strongest one. In the simulation, the filter clearly reduced the 5th harmonic, the total distortion and the reactive power, and brought the power factor close to one. Some of the higher harmonics rose slightly.
 

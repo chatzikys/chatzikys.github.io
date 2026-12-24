@@ -1,6 +1,6 @@
 ---
 title: "Voltage and Frequency Control in a Transmission Network"
-description: "Studied how a transmission network keeps its voltage and frequency within limits as conventional generators are replaced."
+description: "Studied how a transmission network keeps its voltages and frequency within limits as conventional generators are replaced."
 category: "coursework"
 course: "Modern Energy Systems"
 tags: ["PowerFactory", "Load Flow", "Dynamic Simulation", "Frequency Control", "University Project"]

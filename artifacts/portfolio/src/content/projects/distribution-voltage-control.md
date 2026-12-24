@@ -1,6 +1,6 @@
 ---
 title: "Voltage Control in a Distribution Network with Solar"
-description: "Compared ways to keep the voltage within limits in a medium-voltage network with solar parks, over a full day."
+description: "Compared ways to keep voltages within limits in a medium-voltage network with solar parks, over a full day."
 category: "coursework"
 course: "Modern Energy Systems"
 tags: ["PowerFactory", "Distribution Networks", "Solar", "Voltage Control", "University Project"]
@@ -32,6 +32,6 @@ With an automatic tap changer that controls the voltage at the substation, even 
 
 Controlling the voltage at a point along the network worked best. It kept every node within limits all day.
 
-![Voltage at three points of the network during the day, for the two control methods](/projects/distribution-daily-voltage.png "Voltage during the day at the substation (top), on the solar feeder (middle) and on the feeder with only loads (bottom). Blue: control at the substation. Green: control along the network.")
+![Voltages at three points of the network during the day, for the two control methods](/projects/distribution-daily-voltage.png "Voltages during the day at the substation (top), on the solar feeder (middle) and on the feeder with only loads (bottom). Blue: control at the substation. Green: control along the network.")
 
 ![Tap changer position and reactive power of the solar parks during the day, for the two control methods](/projects/distribution-tap-changer.png "Tap changer position (top) and reactive power of the solar parks (bottom), with the same colours. With control along the network, the tap changer moves during the day.")

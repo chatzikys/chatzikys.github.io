@@ -18,7 +18,7 @@ This is a semester project for the course Insulation Coordination and Overvoltag
 
 ## The Problem
 
-Lightning strikes a medium-voltage line next to a distribution transformer that supplies five consumers through a low-voltage cable. At first, the only protection is the surge arresters on the medium-voltage side of the transformer. We simulate strikes of different strength and compare the voltage at each point with what its insulation can withstand.
+Lightning strikes a medium-voltage line next to a distribution transformer that supplies five consumers through a low-voltage cable. At first, the only protection is the surge arresters on the medium-voltage side of the transformer. We simulate strikes of different strength and compare the voltages at each point with what the insulation can withstand.
 
 Without extra protection, only the strongest strike goes above the insulation level of the transformer. The critical stress there is between the phases: the strike raises the voltage of the earthing system, and the arresters of the healthy phases then conduct in reverse. The consumers go above their insulation level at much lower currents.
 
@@ -28,7 +28,7 @@ Without extra protection, only the strongest strike goes above the insulation le
 
 We tested surge protective devices (SPDs) in different places. An SPD fully protects only the place where it is installed. The voltage at the neighbours falls clearly, but not enough in a strong strike. All the low-voltage insulation is protected only when there are SPDs everywhere. They must be Class I, the type made for direct lightning currents.
 
-![Highest voltage at the five consumers in a strong strike, with and without SPDs](/projects/insulation-spd-comparison.png "Highest voltage at each consumer (Κατ.) in a strong strike. Red: no SPDs. Green: SPDs at the transformer and at consumers 2 and 4. Only those two stay below the insulation level, the dashed line.")
+![Highest voltages at the five consumers in a strong strike, with and without SPDs](/projects/insulation-spd-comparison.png "Highest voltage at each consumer (Κατ.) in a strong strike. Red: no SPDs. Green: SPDs at the transformer and at consumers 2 and 4. Only those two stay below the insulation level, the dashed line.")
 
 ## Arrester Connecting Leads
 
