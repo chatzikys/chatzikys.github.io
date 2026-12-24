@@ -1,11 +1,15 @@
 import { Download } from 'lucide-react';
 import { Link } from 'wouter';
-import { DrawingSheet } from '@/components/drawing-sheet';
+import { ProjectSlider } from '@/components/project-slider';
+import { getProjects } from '@/lib/projects';
 import { SITE } from '@/lib/site';
+
+// Every project with a photo, newest first.
+const sliderProjects = getProjects().filter((project) => project.image);
 
 export default function Home() {
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-[1fr_420px] gap-12 lg:gap-16 items-center">
+    <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_420px] gap-12 lg:gap-16 items-center">
       <div>
         <img
           src="/profile.jpg"
@@ -56,17 +60,7 @@ export default function Home() {
         </dl>
       </div>
 
-      <Link href="/projects/pump-control-panel" className="group block w-full max-w-[420px] mx-auto">
-        <DrawingSheet title="Pump control panel" details="2 × 4.8 kW, Y–Δ">
-          <img
-            src="/projects/pump-control-panel.jpg"
-            alt="Inside of a pump control panel designed and built by Stefanos, with a star–delta starter for each of its two pumps"
-            width={483}
-            height={642}
-            className="w-full h-auto"
-          />
-        </DrawingSheet>
-      </Link>
+      <ProjectSlider projects={sliderProjects} />
     </div>
   );
 }
